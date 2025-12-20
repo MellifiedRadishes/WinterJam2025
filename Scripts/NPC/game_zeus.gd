@@ -34,30 +34,30 @@ func _switch_festive_state(state: FreezeState) -> void:
 	
 	match state:
 		FreezeState.ALL:
-			_handle_festive_state_set_all()
+			_handle_freeze_state_set_all()
 			pass
 			
 		FreezeState.ENEMIESONLY:
-			_handle_festive_state_set_enemiesonly()
+			_handle_freeze_state_set_enemiesonly()
 			pass
 			
 		FreezeState.PLAYERONLY:
-			_handle_festive_state_set_playeronly()
+			_handle_freeze_state_set_playeronly()
 			pass
 			
 		_:
 			pass
 
-func _handle_festive_state_set_all() -> void:
+func _handle_freeze_state_set_all() -> void:
 	_freeze()
 	_wait_freeze_state_elapsed(all_freeze_state_duration, FreezeState.PLAYERONLY)
 
-func _handle_festive_state_set_enemiesonly() -> void:
+func _handle_freeze_state_set_enemiesonly() -> void:
 	_unfreeze()
 	player._freeze()
 	_wait_freeze_state_elapsed(enemiesonly_freeze_state_duration, FreezeState.PLAYERONLY)
 
-func _handle_festive_state_set_playeronly() -> void:
+func _handle_freeze_state_set_playeronly() -> void:
 	_freeze()
 	player._unfreeze()
 	_wait_freeze_state_elapsed(playeronly_freeze_state_duration, FreezeState.ENEMIESONLY)
