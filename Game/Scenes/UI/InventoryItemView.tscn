@@ -14,6 +14,8 @@ grow_horizontal = 2
 grow_vertical = 2
 pivot_offset = Vector2(42, 32)
 script = ExtResource("1_lyf5b")
+not_selected_color = Color(0, 0, 0, 0.6313726)
+selected_color = Color(0.3665946, 0.3665946, 0.36659458, 0.84705883)
 
 [node name="Background" type="ColorRect" parent="."]
 z_index = 1

@@ -1,3 +1,18 @@
-[gd_scene format=3 uid="uid://cod1aygl4dxw6"]
+[gd_scene load_steps=3 format=3 uid="uid://cod1aygl4dxw6"]
+
+[ext_resource type="Script" uid="uid://b1ljyvuj1cj6a" path="res://Scripts/Entities/pickup.gd" id="1_njo7e"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_06wr0"]
+size = Vector2(64, 64)
 
 [node name="Pickup" type="Node2D"]
+script = ExtResource("1_njo7e")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+shape = SubResource("RectangleShape2D_06wr0")
+
+[connection signal="body_entered" from="Area2D" to="." method="hit"]

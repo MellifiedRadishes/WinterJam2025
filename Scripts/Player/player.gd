@@ -1,5 +1,11 @@
 class_name Player extends CharacterBody2D
 
+@onready var inventory: Inventory = $Inventory
+
+@onready var placing_item: Node2D = null
+
+@onready var arms: Node2D = $Arms
+
 @onready var gameplay: Gameplay = $/root/Gameplay
 
 @export_subgroup("Attributes")
@@ -22,7 +28,12 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:
-	pass
+	if Input.is_action_just_pressed("Place") and placing_item:
+		var old_transform = placing_item.global_transform
+		arms.remove_child(placing_item)
+		add_sibling(placing_item)
+		placing_item.global_transform = old_transform
+		placing_item = null
 
 func _input(event: InputEvent) -> void:
 	if event is InputEventJoypadMotion or event is InputEventJoypadButton:
@@ -39,10 +50,10 @@ func _physics_process(delta: float) -> void:
 	var direction : Vector2 = Vector2.ZERO
 	direction.x = Input.get_action_strength("Right") - Input.get_action_strength("Left")
 	direction.y = Input.get_action_strength("Down") - Input.get_action_strength("Up")
-	
+
 	velocity = direction * move_speed * delta
 	move_and_collide(velocity)
-	
+
 	"""
 	Look UP/DOWN/LEFT/RIGHT
 	"""
@@ -55,7 +66,7 @@ func _physics_process(delta: float) -> void:
 	elif Input.mouse_mode == Input.MOUSE_MODE_VISIBLE:
 		var mouse_position: Vector2 = get_global_mouse_position()
 		look_at(mouse_position)
-	
+
 	if immunity_frame:
 		elapsed_immunity -= delta
 		if elapsed_immunity <= 0.0:

@@ -1,10 +1,14 @@
-[gd_resource type="Resource" script_class="InventoryItem" load_steps=3 format=3 uid="uid://bs7ywdkb1enr4"]
+[gd_resource type="Resource" script_class="InventoryItem" load_steps=5 format=3 uid="uid://bs7ywdkb1enr4"]
 
+[ext_resource type="Texture2D" uid="uid://bcxa0683d3d5t" path="res://Art/Environment/Entities/Pickups/debug_pickup.png" id="1_laj1y"]
 [ext_resource type="Script" uid="uid://ddna778y4radk" path="res://Scripts/Player/inventory_item.gd" id="1_paq2b"]
+[ext_resource type="PackedScene" uid="uid://c80detd41yi6q" path="res://Game/Scenes/Buildings/DebugBuilding.tscn" id="2_2xilo"]
 [ext_resource type="Texture2D" uid="uid://c3267f2k7it7s" path="res://Art/Inventory/debug.png" id="2_opvcb"]
 
 [resource]
 script = ExtResource("1_paq2b")
 name = "Debug"
 sprite = ExtResource("2_opvcb")
+pickup_sprite = ExtResource("1_laj1y")
+place_scene = ExtResource("2_2xilo")
 metadata/_custom_type_script = "uid://ddna778y4radk"

@@ -1,0 +1,8 @@
+[gd_scene load_steps=2 format=3 uid="uid://c80detd41yi6q"]
+
+[ext_resource type="Texture2D" uid="uid://bvn4rkjj74rm7" path="res://Art/Environment/Entities/Buildings/debug_building.png" id="1_x213h"]
+
+[node name="DebugBuilding" type="Node2D"]
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_x213h")
