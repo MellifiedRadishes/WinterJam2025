@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://b3oc6xtf5y1ln" path="res://Scripts/Systems/gameplay.gd" id="1_y5r7p"]
 [ext_resource type="PackedScene" uid="uid://bimiup425pm64" path="res://Game/Scenes/Systems/LevelSwitcher.tscn" id="2_72xvi"]
 [ext_resource type="PackedScene" uid="uid://bd1vod7neypq0" path="res://Game/Scenes/Mike/Debug.tscn" id="3_72xvi"]
-[ext_resource type="PackedScene" uid="uid://wsi6j13cja3" path="res://Game/Scenes/Systems/Zeus.tscn" id="5_26m3v"]
+[ext_resource type="PackedScene" path="res://Game/Scenes/Systems/Zeus.tscn" id="5_26m3v"]
 [ext_resource type="Script" uid="uid://cohfilj40nfc6" path="res://Scripts/Systems/gameplay_camera.gd" id="5_aagcq"]
 
 [node name="Gameplay" type="Node2D"]
@@ -19,6 +19,5 @@ script = ExtResource("5_aagcq")
 [node name="UILayer" type="CanvasLayer" parent="."]
 
 [node name="GameZeus" parent="." instance=ExtResource("5_26m3v")]
-initial_state = 1
-playeronly_freeze_state_duration = 10.0
-enemiesonly_freeze_state_duration = 15.0
+playeronly_freeze_state_duration = 20.0
+enemiesonly_freeze_state_duration = 8.0

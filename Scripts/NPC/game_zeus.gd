@@ -42,12 +42,6 @@ func _switch_freeze_state(state: FreezeState) -> void:
 			pass
 
 		FreezeState.ENEMIESONLY:
-			var nav_mesh = nav_region.navigation_polygon
-			var source_geometry = NavigationMeshSourceGeometryData2D.new()
-			for obstacle: NavigationObstacle2D in active_obstacles:
-				source_geometry.add_projected_obstruction(global_vertices(obstacle), true)
-			nav_region.bake_navigation_polygon()
-			nav_region.navigation_polygon = nav_mesh
 			_handle_freeze_state_set_enemiesonly()
 			pass
 
@@ -67,15 +61,27 @@ func global_vertices(obstacle: NavigationObstacle2D) -> PackedVector2Array:
 
 func _handle_freeze_state_set_all() -> void:
 	_freeze()
+	_wait_freeze_state_elapsed(all_freeze_state_duration, FreezeState.ENEMIESONLY)
 
 func _handle_freeze_state_set_enemiesonly() -> void:
-	_unfreeze()
-	player._freeze()
-	_wait_freeze_state_elapsed(enemiesonly_freeze_state_duration, FreezeState.ALL)
-
-func _handle_freeze_state_set_playeronly() -> void:
 	_freeze()
 	player._unfreeze()
+	_wait_freeze_state_elapsed(enemiesonly_freeze_state_duration, FreezeState.PLAYERONLY)
+
+func _handle_freeze_state_set_playeronly() -> void:
+	var source_geometry = NavigationMeshSourceGeometryData2D.new()
+	
+	for obstacle: NavigationObstacle2D in active_obstacles:
+		source_geometry.add_projected_obstruction(global_vertices(obstacle), true)
+
+	var new_nav_mesh := NavigationPolygon.new()
+	NavigationServer2D.bake_from_source_geometry_data(new_nav_mesh, source_geometry)
+	nav_region.navigation_polygon = new_nav_mesh
+	nav_region.bake_navigation_polygon()
+	
+	_unfreeze()
+	player._freeze()
+	
 	_wait_freeze_state_elapsed(playeronly_freeze_state_duration, FreezeState.ENEMIESONLY)
 
 func _wait_freeze_state_elapsed(duration: float, next_freeze_state : FreezeState) -> void:
