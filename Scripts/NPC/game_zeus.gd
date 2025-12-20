@@ -11,7 +11,7 @@ func _freeze() -> void:
 		if enemy:
 			enemy._freeze()
 	pass
-	
+
 func _unfreeze() -> void:
 	for enemy in active_enemies:
 		if enemy:

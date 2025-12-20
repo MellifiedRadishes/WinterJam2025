@@ -1,7 +1,7 @@
 [gd_scene load_steps=4 format=3 uid="uid://b5qjcximb6w0h"]
 
 [ext_resource type="Script" uid="uid://c7xw2ohxdabfn" path="res://Scripts/Player/inventory.gd" id="1_w4tx2"]
-[ext_resource type="PackedScene" uid="uid://b77hvqqvy8k78" path="res://Game/Scenes/InventoryView.tscn" id="2_b1g08"]
+[ext_resource type="PackedScene" uid="uid://b77hvqqvy8k78" path="res://Game/Scenes/UI/InventoryView.tscn" id="2_b1g08"]
 [ext_resource type="Resource" uid="uid://bs7ywdkb1enr4" path="res://Game/Resources/Items/debug.tres" id="3_mgpvs"]
 
 [node name="Inventory" type="Node"]
