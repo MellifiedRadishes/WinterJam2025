@@ -27,6 +27,7 @@ class_name Player extends CharacterBody2D
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	gameplay.gameplay_camera().player = self
+	gameplay.zeus().player = self
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:
@@ -54,7 +55,7 @@ func _physics_process(delta: float) -> void:
 		elapsed_immunity -= delta
 		if elapsed_immunity <= 0.0:
 			immunity_frame = false
-		
+
 	if !active:
 		return
 
@@ -93,6 +94,7 @@ func _damage(damage: float) -> void:
 		elapsed_immunity = immunity_frame_duration
 
 func _freeze() -> void:
+	inventory.clear()
 	active = false
 
 func _unfreeze() -> void:

@@ -9,3 +9,6 @@ func gameplay_camera() -> GameplayCamera:
 
 func ui_layer() -> CanvasLayer:
 	return get_node("UILayer")
+
+func zeus() -> Zeus:
+	return get_node("GameZeus")

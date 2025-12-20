@@ -37,3 +37,7 @@ func use_item(item: InventoryItem) -> void:
 	player.arms.add_child(item_node)
 	player.placing_item = item_node
 	print("Used item %s" % item.name)
+
+func clear() -> void:
+	items.clear()
+	view.visible = false

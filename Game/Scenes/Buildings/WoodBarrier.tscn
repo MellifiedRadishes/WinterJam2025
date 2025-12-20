@@ -1,0 +1,23 @@
+[gd_scene load_steps=3 format=3 uid="uid://cqqfdv1vs8wgj"]
+
+[ext_resource type="Texture2D" uid="uid://7wlx37rhs4qi" path="res://Art/Environment/Entities/Buildings/wood_barrier.png" id="1_gnfvk"]
+[ext_resource type="Script" uid="uid://ch0000wh1r55a" path="res://Scripts/Systems/auto_obstacle.gd" id="2_jx6ao"]
+
+[node name="WoodBarrier" type="Node2D"]
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_gnfvk")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="."]
+collision_layer = 3
+collision_mask = 3
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="StaticBody2D"]
+build_mode = 1
+polygon = PackedVector2Array(53, -8, 54, 12, -56, 9, -53, -11)
+
+[node name="NavigationObstacle2D" type="NavigationObstacle2D" parent="."]
+vertices = PackedVector2Array(53, -8, 54, 12, -56, 9, -53, -11)
+affect_navigation_mesh = true
+carve_navigation_mesh = true
+script = ExtResource("2_jx6ao")

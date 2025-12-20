@@ -1,0 +1,12 @@
+[gd_scene load_steps=2 format=3 uid="uid://wsi6j13cja3"]
+
+[ext_resource type="Script" uid="uid://dkyrkyykdbnly" path="res://Scripts/NPC/game_zeus.gd" id="1_4hc06"]
+
+[node name="GameZeus" type="Node" node_paths=PackedStringArray("player", "active_enemies")]
+script = ExtResource("1_4hc06")
+player = NodePath("")
+active_enemies = [NodePath(""), NodePath(""), NodePath("")]
+initial_state = 3
+all_freeze_state_duration = 1.0
+playeronly_freeze_state_duration = 5.0
+enemiesonly_freeze_state_duration = 5.0

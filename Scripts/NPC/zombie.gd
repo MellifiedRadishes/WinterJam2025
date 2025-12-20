@@ -22,18 +22,22 @@ var has_target : bool = false
 
 var active : bool = true
 
+func _ready() -> void:
+	var gameplay: Gameplay = get_node("/root/Gameplay")
+	gameplay.zeus().active_enemies.append(self)
+
 func _physics_process(delta: float) -> void:
 	if active:
 		nav_agent.target_position = player.global_position
 		var next_path_pos := nav_agent.get_next_path_position()
 		var direction := global_position.direction_to(next_path_pos)
-		
+
 		look_at(next_path_pos)
-		
+
 		velocity = direction * move_speed * delta
 		var collision_count = 0
 		var collision = move_and_collide(velocity)
-		
+
 		while collision and collision_count < max_collisions:
 			var collider = collision.get_collider()
 			if collider is Player:

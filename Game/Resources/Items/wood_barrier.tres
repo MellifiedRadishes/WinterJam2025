@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="InventoryItem" load_steps=5 format=3 uid="uid://cmq0fdxo17t2q"]
+
+[ext_resource type="Texture2D" uid="uid://bwjbvpvyr4lqw" path="res://Art/Environment/Entities/Pickups/wood_barrier.png" id="1_x8stv"]
+[ext_resource type="PackedScene" uid="uid://cqqfdv1vs8wgj" path="res://Game/Scenes/Buildings/WoodBarrier.tscn" id="2_x8stv"]
+[ext_resource type="Script" uid="uid://ddna778y4radk" path="res://Scripts/Player/inventory_item.gd" id="3_8w6qe"]
+[ext_resource type="Texture2D" uid="uid://c26htbx48ujv1" path="res://Art/Inventory/wood_barrier.png" id="4_pnj5f"]
+
+[resource]
+script = ExtResource("3_8w6qe")
+name = "Wood Barrier"
+sprite = ExtResource("4_pnj5f")
+pickup_sprite = ExtResource("1_x8stv")
+place_scene = ExtResource("2_x8stv")
+metadata/_custom_type_script = "uid://ddna778y4radk"
