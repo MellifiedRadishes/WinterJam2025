@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://bimiup425pm64"]
+
+[ext_resource type="Script" uid="uid://dcb484b3hmtv8" path="res://Scripts/Systems/level_switcher.gd" id="1_m6wt6"]
+
+[node name="LevelSwitcher" type="Node"]
+script = ExtResource("1_m6wt6")
