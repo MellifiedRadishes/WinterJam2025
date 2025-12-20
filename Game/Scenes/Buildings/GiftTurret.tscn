@@ -1,0 +1,70 @@
+[gd_scene load_steps=9 format=3 uid="uid://pc4vb5ux2j22"]
+
+[ext_resource type="Script" uid="uid://bowuqa4wc5qb5" path="res://Scripts/Entities/gift_turret.gd" id="1_754fu"]
+[ext_resource type="Script" uid="uid://c3inp1qut1jy2" path="res://Scripts/Entities/gift_turret_rotate.gd" id="2_754fu"]
+[ext_resource type="Texture2D" uid="uid://cd0ndocy5kj0e" path="res://Art/Environment/Entities/Buildings/gift_turret.png" id="2_q8j34"]
+[ext_resource type="Script" uid="uid://ch0000wh1r55a" path="res://Scripts/Systems/auto_obstacle.gd" id="2_qwvrf"]
+[ext_resource type="Texture2D" uid="uid://e5mnrmf0rm3p" path="res://Art/Environment/Entities/Buildings/gift_turret_tripd.png" id="3_754fu"]
+[ext_resource type="Texture2D" uid="uid://5i3dbmqtojda" path="res://Art/Environment/Entities/Buildings/gift_turret_shoot.png" id="5_2xrsq"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_qwvrf"]
+radius = 18.0
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_xibv8"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_q8j34")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_2xrsq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_q8j34")
+}],
+"loop": false,
+"name": &"shoot",
+"speed": 15.0
+}]
+
+[node name="GiftTurret" type="Node2D"]
+script = ExtResource("1_754fu")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="."]
+collision_layer = 3
+collision_mask = 3
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
+shape = SubResource("CircleShape2D_qwvrf")
+
+[node name="NavigationObstacle2D" type="NavigationObstacle2D" parent="."]
+vertices = PackedVector2Array(18, -18, 18, 19, -18, 19, -18, -18)
+affect_navigation_mesh = true
+carve_navigation_mesh = true
+script = ExtResource("2_qwvrf")
+
+[node name="Swivel" type="Node2D" parent="."]
+script = ExtResource("2_754fu")
+damage = 13.0
+max_timer = 0.5
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Swivel"]
+z_index = 1
+rotation = 1.5707964
+sprite_frames = SubResource("SpriteFrames_xibv8")
+animation = &"shoot"
+autoplay = "default"
+offset = Vector2(-0.645, -10.175)
+
+[node name="RayCast2D" type="RayCast2D" parent="Swivel"]
+target_position = Vector2(500, 0)
+collision_mask = 4
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("3_754fu")
+offset = Vector2(-0.605, -11.525)

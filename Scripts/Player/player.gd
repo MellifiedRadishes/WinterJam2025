@@ -36,6 +36,8 @@ func _process(_delta: float) -> void:
 		arms.remove_child(placing_item)
 		add_sibling(placing_item)
 		placing_item.global_transform = old_transform
+		if placing_item.has_method("done_placing"):
+			placing_item.done_placing()
 		placing_item = null
 
 func _input(event: InputEvent) -> void:

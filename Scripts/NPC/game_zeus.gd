@@ -42,12 +42,6 @@ func _switch_freeze_state(state: FreezeState) -> void:
 			pass
 
 		FreezeState.ENEMIESONLY:
-			var nav_mesh = nav_region.navigation_polygon
-			var source_geometry = NavigationMeshSourceGeometryData2D.new()
-			for obstacle: NavigationObstacle2D in active_obstacles:
-				source_geometry.add_projected_obstruction(global_vertices(obstacle), true)
-			nav_region.bake_navigation_polygon()
-			nav_region.navigation_polygon = nav_mesh
 			_handle_freeze_state_set_enemiesonly()
 			pass
 

@@ -1,4 +1,4 @@
-[gd_scene load_steps=9 format=4 uid="uid://bd1vod7neypq0"]
+[gd_scene load_steps=10 format=4 uid="uid://bd1vod7neypq0"]
 
 [ext_resource type="PackedScene" uid="uid://mwvqmbwtqahn" path="res://Game/Player/player.tscn" id="1_jolie"]
 [ext_resource type="Script" uid="uid://c4euut6jpdjf2" path="res://Scripts/Systems/nav_region.gd" id="1_s4cmo"]
@@ -6,7 +6,8 @@
 [ext_resource type="PackedScene" uid="uid://bymqep6hhodcg" path="res://Game/NPC/zombie.tscn" id="3_pmn2a"]
 [ext_resource type="PackedScene" uid="uid://cod1aygl4dxw6" path="res://Game/Scenes/Systems/Pickup.tscn" id="5_5qdg3"]
 [ext_resource type="Resource" uid="uid://cmq0fdxo17t2q" path="res://Game/Resources/Items/wood_barrier.tres" id="5_s4cmo"]
-[ext_resource type="Resource" uid="uid://bs7ywdkb1enr4" path="res://Game/Resources/Items/debug.tres" id="6_s4cmo"]
+[ext_resource type="Resource" uid="uid://c7afup8sgu052" path="res://Game/Resources/Items/gift_turret.tres" id="6_rxsa3"]
+[ext_resource type="Resource" uid="uid://b6ay1nfkdosq6" path="res://Game/Resources/Items/penguin_mine.tres" id="8_rxsa3"]
 
 [sub_resource type="NavigationPolygon" id="NavigationPolygon_jolie"]
 vertices = PackedVector2Array(33.96875, 15, 42.96875, 17, 9.96875, 17, 29.96875, 15, 25.96875, 13, 20.96875, 13, 29.96875, 11, 25.96875, 2, 9.96875, 0, 20.96875, 2, 42.96875, 0, 33.96875, 11)
@@ -53,12 +54,12 @@ player = NodePath("../Player")
 
 [node name="Pickup" parent="." instance=ExtResource("5_5qdg3")]
 position = Vector2(418, 287)
-item = ExtResource("5_s4cmo")
+item = ExtResource("8_rxsa3")
 
 [node name="Pickup2" parent="." instance=ExtResource("5_5qdg3")]
 position = Vector2(441, 509)
 item = ExtResource("5_s4cmo")
 
 [node name="Pickup3" parent="." instance=ExtResource("5_5qdg3")]
-position = Vector2(846, 232)
-item = ExtResource("6_s4cmo")
+position = Vector2(242, 403)
+item = ExtResource("6_rxsa3")

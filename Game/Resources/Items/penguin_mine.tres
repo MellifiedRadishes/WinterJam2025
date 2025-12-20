@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="InventoryItem" load_steps=5 format=3 uid="uid://b6ay1nfkdosq6"]
+
+[ext_resource type="Texture2D" uid="uid://byomainkgsvua" path="res://Art/Environment/Entities/Pickups/penguin_mine.png" id="1_v7jl1"]
+[ext_resource type="PackedScene" uid="uid://ddmwyunjg5761" path="res://Game/Scenes/Buildings/PenguinMine.tscn" id="2_v7jl1"]
+[ext_resource type="Script" uid="uid://ddna778y4radk" path="res://Scripts/Player/inventory_item.gd" id="3_ng5ht"]
+[ext_resource type="Texture2D" uid="uid://1rf0d03gbacx" path="res://Art/Inventory/penguin_mine.png" id="4_v7jl1"]
+
+[resource]
+script = ExtResource("3_ng5ht")
+name = "Penguin Proximity Mine"
+sprite = ExtResource("4_v7jl1")
+pickup_sprite = ExtResource("1_v7jl1")
+place_scene = ExtResource("2_v7jl1")
+metadata/_custom_type_script = "uid://ddna778y4radk"
