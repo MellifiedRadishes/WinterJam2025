@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="InventoryItem" load_steps=3 format=3 uid="uid://bs7ywdkb1enr4"]
+
+[ext_resource type="Script" uid="uid://ddna778y4radk" path="res://Scripts/Player/inventory_item.gd" id="1_paq2b"]
+[ext_resource type="Texture2D" uid="uid://c3267f2k7it7s" path="res://Art/Inventory/debug.png" id="2_opvcb"]
+
+[resource]
+script = ExtResource("1_paq2b")
+name = "Debug"
+sprite = ExtResource("2_opvcb")
+metadata/_custom_type_script = "uid://ddna778y4radk"
