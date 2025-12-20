@@ -1,0 +1,19 @@
+[gd_resource type="TileSet" load_steps=3 format=3 uid="uid://by7xyuohgr08x"]
+
+[ext_resource type="Texture2D" uid="uid://cgo83j0tt245h" path="res://Art/Environment/Tilesets/Debug/DebugTileset.png" id="1_84jnd"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_xkv4s"]
+texture = ExtResource("1_84jnd")
+texture_region_size = Vector2i(1, 1)
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, 0.5)
+1:0/0 = 0
+1:0/0/physics_layer_1/polygon_0/points = PackedVector2Array(-0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, 0.5)
+
+[resource]
+tile_size = Vector2i(1, 1)
+physics_layer_0/collision_layer = 1
+physics_layer_0/collision_mask = 0
+physics_layer_1/collision_layer = 2
+physics_layer_1/collision_mask = 0
+sources/1 = SubResource("TileSetAtlasSource_xkv4s")
