@@ -26,10 +26,10 @@ enum FreezeState {
 }
 
 func _ready() -> void:
-	_switch_festive_state(initial_state)
+	_switch_freeze_state(initial_state)
 	pass
 
-func _switch_festive_state(state: FreezeState) -> void:
+func _switch_freeze_state(state: FreezeState) -> void:
 	current_state = state
 	
 	match state:
@@ -64,7 +64,7 @@ func _handle_freeze_state_set_playeronly() -> void:
 	
 func _wait_freeze_state_elapsed(duration: float, next_freeze_state : FreezeState) -> void:
 	await get_tree().create_timer(duration).timeout
-	_switch_festive_state(next_freeze_state)
+	_switch_freeze_state(next_freeze_state)
 
 func _freeze() -> void:
 	for enemy in active_enemies:
