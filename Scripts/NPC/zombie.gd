@@ -1,6 +1,18 @@
 class_name Zombie extends CharacterBody2D
 
+@export_subgroup("Attributes")
+
+@export var health : float = 100.0
+
+@export var damage : float = 20.0
+
 @export var move_speed : float = 100.0
+
+@export_subgroup("Internal")
+
+@export var max_collisions : int = 5
+
+@export_subgroup("Target")
 
 @export var player : Player
 
@@ -10,7 +22,7 @@ var has_target : bool = false
 
 var active : bool = true
 
-func _physics_process(_delta: float) -> void:
+func _physics_process(delta: float) -> void:
 	if active:
 		nav_agent.target_position = player.global_position
 		var next_path_pos := nav_agent.get_next_path_position()
@@ -18,9 +30,17 @@ func _physics_process(_delta: float) -> void:
 		
 		look_at(next_path_pos)
 		
-		velocity = direction * move_speed
-		move_and_slide()
-	pass
+		velocity = direction * move_speed * delta
+		var collision_count = 0
+		var collision = move_and_collide(velocity)
+		
+		while collision and collision_count < max_collisions:
+			var collider = collision.get_collider()
+			if collider is Player:
+				collider._damage(damage)
+				break
+			else:
+				collision_count += 1
 
 func _freeze() -> void:
 	active = false
