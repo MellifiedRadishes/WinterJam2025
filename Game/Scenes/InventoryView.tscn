@@ -1,0 +1,30 @@
+[gd_scene load_steps=3 format=3 uid="uid://b77hvqqvy8k78"]
+
+[ext_resource type="Script" uid="uid://c2jpqwujx0cpf" path="res://Scripts/UI/inventory_view.gd" id="1_fd1h6"]
+[ext_resource type="PackedScene" uid="uid://b3qwxx24i0060" path="res://Game/Scenes/InventoryItemView.tscn" id="2_7dhmc"]
+
+[node name="InventoryView" type="Control"]
+z_index = 1
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_fd1h6")
+item_view_scene = ExtResource("2_7dhmc")
+
+[node name="ItemsContainer" type="HBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -32.0
+offset_top = -94.0
+offset_right = 32.0
+offset_bottom = -30.0
+grow_horizontal = 2
+grow_vertical = 0
+pivot_offset = Vector2(32, 32)

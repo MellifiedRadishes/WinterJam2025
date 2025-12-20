@@ -1,7 +1,8 @@
-[gd_scene load_steps=4 format=3 uid="uid://mwvqmbwtqahn"]
+[gd_scene load_steps=5 format=3 uid="uid://mwvqmbwtqahn"]
 
 [ext_resource type="Script" uid="uid://dxcu7luyyk5jl" path="res://Scripts/Player/player.gd" id="1_m57qa"]
 [ext_resource type="Texture2D" uid="uid://cr115d7l12ymj" path="res://Art/Player/1x1.png" id="2_s3asc"]
+[ext_resource type="PackedScene" uid="uid://b5qjcximb6w0h" path="res://Game/Scenes/Systems/Inventory.tscn" id="3_letr6"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_5gpxt"]
 
@@ -19,5 +20,4 @@ visibility_layer = 2
 scale = Vector2(64, 64)
 texture = ExtResource("2_s3asc")
 
-[node name="Camera2D" type="Camera2D" parent="."]
-scale = Vector2(64, 64)
+[node name="Inventory" parent="." instance=ExtResource("3_letr6")]

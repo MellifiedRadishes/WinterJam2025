@@ -1,0 +1,11 @@
+class_name Gameplay
+extends Node2D
+
+func level_switcher() -> LevelSwitcher:
+	return get_node("LevelSwitcher")
+
+func gameplay_camera() -> GameplayCamera:
+	return get_node("GameplayCamera")
+
+func ui_layer() -> CanvasLayer:
+	return get_node("UILayer")

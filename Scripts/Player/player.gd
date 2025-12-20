@@ -1,5 +1,7 @@
 class_name Player extends CharacterBody2D
 
+@onready var gameplay: Gameplay = $/root/Gameplay
+
 @export_subgroup("Attributes")
 
 @export var health : float = 100.0
@@ -16,12 +18,12 @@ class_name Player extends CharacterBody2D
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	pass # Replace with function body.
+	gameplay.gameplay_camera().player = self
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:
 	pass
-	
+
 func _input(event: InputEvent) -> void:
 	if event is InputEventJoypadMotion or event is InputEventJoypadButton:
 		if Input.mouse_mode == Input.MOUSE_MODE_VISIBLE:
@@ -29,10 +31,8 @@ func _input(event: InputEvent) -> void:
 		Input.mouse_mode = Input.MOUSE_MODE_HIDDEN
 	else:
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
-	pass
 
 func _physics_process(delta: float) -> void:
-	
 	"""
 	Movement UP/DOWN/LEFT/RIGHT
 	"""
@@ -49,7 +49,7 @@ func _physics_process(delta: float) -> void:
 	var look_direction : Vector2 = Vector2.ZERO
 	look_direction.x = Input.get_action_strength("LookRight") - Input.get_action_strength("LookLeft")
 	look_direction.y = Input.get_action_strength("LookDown") - Input.get_action_strength("LookUp")
-	
+
 	if !look_direction.is_equal_approx(Vector2.ZERO):
 		rotation = look_direction.angle()
 	elif Input.mouse_mode == Input.MOUSE_MODE_VISIBLE:
