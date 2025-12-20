@@ -44,6 +44,6 @@ func _physics_process(delta: float) -> void:
 
 func _freeze() -> void:
 	active = false
-	
+
 func _unfreeze() -> void:
 	active = true

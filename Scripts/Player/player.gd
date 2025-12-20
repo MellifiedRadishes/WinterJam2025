@@ -16,6 +16,8 @@ class_name Player extends CharacterBody2D
 
 @export var immunity_frame_duration : float = 0.5
 
+@export var active : bool = true
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	gameplay.gameplay_camera().player = self
@@ -33,6 +35,18 @@ func _input(event: InputEvent) -> void:
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 
 func _physics_process(delta: float) -> void:
+	"""
+	Elapse Immunity Frame
+	Early return if frozen
+	"""
+	if immunity_frame:
+		elapsed_immunity -= delta
+		if elapsed_immunity <= 0.0:
+			immunity_frame = false
+		
+	if !active:
+		return
+
 	"""
 	Movement UP/DOWN/LEFT/RIGHT
 	"""
@@ -55,14 +69,15 @@ func _physics_process(delta: float) -> void:
 	elif Input.mouse_mode == Input.MOUSE_MODE_VISIBLE:
 		var mouse_position: Vector2 = get_global_mouse_position()
 		look_at(mouse_position)
-	
-	if immunity_frame:
-		elapsed_immunity -= delta
-		if elapsed_immunity <= 0.0:
-			immunity_frame = false
 
 func _damage(damage: float) -> void:
 	if !immunity_frame:
 		health -= damage
 		immunity_frame = true
 		elapsed_immunity = immunity_frame_duration
+
+func _freeze() -> void:
+	active = false
+
+func _unfreeze() -> void:
+	active = true
