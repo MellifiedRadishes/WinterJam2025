@@ -20,9 +20,14 @@ agent_radius = 1.0
 
 [node name="Debug" type="Node2D"]
 
-[node name="GameZeus" type="Node" parent="." node_paths=PackedStringArray("active_enemies")]
+[node name="GameZeus" type="Node" parent="." node_paths=PackedStringArray("player", "active_enemies")]
 script = ExtResource("1_84quy")
+player = NodePath("../Player")
 active_enemies = [NodePath("../Zombie"), NodePath("../Zombie2"), NodePath("../Zombie3")]
+initial_state = 3
+all_freeze_state_duration = 1.0
+playeronly_freeze_state_duration = 5.0
+enemiesonly_freeze_state_duration = 5.0
 
 [node name="NavRegion" type="NavigationRegion2D" parent="."]
 position = Vector2(-156, 42)
