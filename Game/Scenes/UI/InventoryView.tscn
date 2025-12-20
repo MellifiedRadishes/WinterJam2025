@@ -1,7 +1,7 @@
 [gd_scene load_steps=3 format=3 uid="uid://b77hvqqvy8k78"]
 
 [ext_resource type="Script" uid="uid://c2jpqwujx0cpf" path="res://Scripts/UI/inventory_view.gd" id="1_fd1h6"]
-[ext_resource type="PackedScene" uid="uid://b3qwxx24i0060" path="res://Game/Scenes/InventoryItemView.tscn" id="2_7dhmc"]
+[ext_resource type="PackedScene" uid="uid://b3qwxx24i0060" path="res://Game/Scenes/UI/InventoryItemView.tscn" id="2_7dhmc"]
 
 [node name="InventoryView" type="Control"]
 z_index = 1
