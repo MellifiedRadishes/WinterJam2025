@@ -36,20 +36,23 @@ tile_set = ExtResource("2_pmn2a")
 [node name="Player" parent="." instance=ExtResource("1_jolie")]
 light_mask = 2
 position = Vector2(223, 172)
-collision_mask = 2
+collision_layer = 3
 safe_margin = 32.0
 
 [node name="Zombie" parent="." node_paths=PackedStringArray("player") instance=ExtResource("3_pmn2a")]
 position = Vector2(917, 297)
+collision_layer = 3
 collision_mask = 2
 player = NodePath("../Player")
 
 [node name="Zombie2" parent="." node_paths=PackedStringArray("player") instance=ExtResource("3_pmn2a")]
 position = Vector2(1024, 179)
+collision_layer = 3
 collision_mask = 2
 player = NodePath("../Player")
 
 [node name="Zombie3" parent="." node_paths=PackedStringArray("player") instance=ExtResource("3_pmn2a")]
 position = Vector2(1047, 454)
+collision_layer = 3
 collision_mask = 2
 player = NodePath("../Player")

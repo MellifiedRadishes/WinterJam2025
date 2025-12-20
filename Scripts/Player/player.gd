@@ -1,7 +1,20 @@
 class_name Player extends CharacterBody2D
 
 @onready var gameplay: Gameplay = $/root/Gameplay
+
+@export_subgroup("Attributes")
+
+@export var health : float = 100.0
+
 @export var move_speed : float = 144.0
+
+@export_subgroup("Internal")
+
+@export var immunity_frame : bool = false
+
+@export var elapsed_immunity : float
+
+@export var immunity_frame_duration : float = 0.5
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -19,18 +32,17 @@ func _input(event: InputEvent) -> void:
 	else:
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 
-func _physics_process(_delta: float) -> void:
-
+func _physics_process(delta: float) -> void:
 	"""
 	Movement UP/DOWN/LEFT/RIGHT
 	"""
 	var direction : Vector2 = Vector2.ZERO
 	direction.x = Input.get_action_strength("Right") - Input.get_action_strength("Left")
 	direction.y = Input.get_action_strength("Down") - Input.get_action_strength("Up")
-
-	velocity = direction * move_speed
-	move_and_slide()
-
+	
+	velocity = direction * move_speed * delta
+	move_and_collide(velocity)
+	
 	"""
 	Look UP/DOWN/LEFT/RIGHT
 	"""
@@ -43,4 +55,14 @@ func _physics_process(_delta: float) -> void:
 	elif Input.mouse_mode == Input.MOUSE_MODE_VISIBLE:
 		var mouse_position: Vector2 = get_global_mouse_position()
 		look_at(mouse_position)
-	pass
+	
+	if immunity_frame:
+		elapsed_immunity -= delta
+		if elapsed_immunity <= 0.0:
+			immunity_frame = false
+
+func _damage(damage: float) -> void:
+	if !immunity_frame:
+		health -= damage
+		immunity_frame = true
+		elapsed_immunity = immunity_frame_duration
