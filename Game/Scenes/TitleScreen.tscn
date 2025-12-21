@@ -1,0 +1,53 @@
+[gd_scene load_steps=5 format=3 uid="uid://bcwkukgnn3ov6"]
+
+[ext_resource type="Script" uid="uid://dar64xe5ogg6y" path="res://Scripts/UI/title_screen.gd" id="1_0rxtj"]
+[ext_resource type="AudioStream" uid="uid://d1q6bxr7jnnog" path="res://Music/main_theme.mp3" id="2_vouce"]
+[ext_resource type="PackedScene" uid="uid://c6neskjh1y77k" path="res://Game/Scenes/gameplay.tscn" id="3_g76iu"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_vouce"]
+font_size = 96
+
+[node name="TitleScreen" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_0rxtj")
+music = ExtResource("2_vouce")
+gameplay_scene = ExtResource("3_g76iu")
+
+[node name="TitleLabel" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -230.5
+offset_top = -204.525
+offset_right = 230.5
+offset_bottom = -72.52475
+grow_horizontal = 2
+grow_vertical = 2
+text = "Elf 4 Dead"
+label_settings = SubResource("LabelSettings_vouce")
+
+[node name="PlayButton" type="Button" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -45.0
+offset_top = 58.125
+offset_right = 45.0
+offset_bottom = 123.125
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 41
+text = "Play"
+
+[connection signal="pressed" from="PlayButton" to="." method="start_game"]
