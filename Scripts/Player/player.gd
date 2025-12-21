@@ -36,13 +36,30 @@ class_name Player extends CharacterBody2D
 
 @export var ice_cube: IceCube
 
-# Called when the node enters the scene tree for the first time.
+@export_subgroup("Footprints")
+
+var right_footprint: bool
+
+var last_position: Vector2
+
+var distance_since_last_footprint: float = 0.0
+
+@export var footprint_distance_threshold: float = 50.0
+
+# The distance from the player origin where we place the footprints
+var footprint_offset: float = 40.0
+
+# The size of the footprints
+var footprint_scale: Vector2 = Vector2(0.25, 0.25)
+
 func _ready() -> void:
 	gameplay.gameplay_camera().player = self
 	gameplay.zeus().player = self
 	gameplay.zeus().start_level()
+	
+	last_position = global_position
+	right_footprint = true if randi() % 2 == 0 else false
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:
 	if Input.is_action_just_pressed("Place") and placing_item:
 		var old_transform = placing_item.global_transform
@@ -113,6 +130,31 @@ func _physics_process(delta: float) -> void:
 		elapsed_immunity -= delta
 		if elapsed_immunity <= 0.0:
 			immunity_frame = false
+			
+	"""
+	Footprints
+	"""
+	distance_since_last_footprint += last_position.distance_to(global_position)
+	last_position = global_position
+	
+	if distance_since_last_footprint >= footprint_distance_threshold:
+		var footprint = Footprint.new()
+		get_tree().root.add_child(footprint)
+		
+		footprint.global_rotation = rotation + PI / 2
+		footprint.scale = footprint_scale
+		var forward_vector = Vector2(cos(rotation), sin(rotation))
+		
+		if right_footprint:
+			footprint._flip_footprint()
+			var right = Vector2(-forward_vector.y, forward_vector.x)
+			footprint.global_position = global_position + right * footprint_offset
+		else:
+			var left = Vector2(forward_vector.y, -forward_vector.x)
+			footprint.global_position = global_position + left * footprint_offset
+			
+		right_footprint = !right_footprint
+		distance_since_last_footprint = 0
 
 func _damage(damage: float) -> void:
 	if !immunity_frame:

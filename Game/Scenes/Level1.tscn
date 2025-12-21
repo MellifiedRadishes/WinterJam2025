@@ -5,3 +5,5 @@
 [node name="Level1" type="Node2D"]
 
 [node name="Player" parent="." instance=ExtResource("1_37ixp")]
+move_speed = 160.0
+move_speed_with_bag = 144.0

@@ -24,6 +24,22 @@ var has_target : bool = false
 
 var active : bool = true
 
+@export_subgroup("Footprints")
+
+var right_footprint: bool
+
+var last_position: Vector2
+
+var distance_since_last_footprint: float = 0.0
+
+@export var footprint_distance_threshold: float = 30.0
+
+# The distance from the player origin where we place the footprints
+var footprint_offset: float = 20.0
+
+# The size of the footprints
+var footprint_scale: Vector2 = Vector2(0.15, 0.15)
+
 func _ready() -> void:
 	_freeze()
 	gameplay.zeus().active_enemies.append(self)
@@ -52,6 +68,31 @@ func _physics_process(delta: float) -> void:
 				break
 			else:
 				collision_count += 1
+		
+		"""
+		Footprints
+		"""
+		distance_since_last_footprint += last_position.distance_to(global_position)
+		last_position = global_position
+		
+		if distance_since_last_footprint >= footprint_distance_threshold:
+			var footprint = Footprint.new()
+			get_tree().root.add_child(footprint)
+			
+			footprint.global_rotation = rotation + PI / 2
+			footprint.scale = footprint_scale
+			var forward_vector = Vector2(cos(rotation), sin(rotation))
+			
+			if right_footprint:
+				footprint._flip_footprint()
+				var right = Vector2(-forward_vector.y, forward_vector.x)
+				footprint.global_position = global_position + right * footprint_offset
+			else:
+				var left = Vector2(forward_vector.y, -forward_vector.x)
+				footprint.global_position = global_position + left * footprint_offset
+				
+			right_footprint = !right_footprint
+			distance_since_last_footprint = 0
 
 func _process(_delta: float) -> void:
 	if health <= 0.0:

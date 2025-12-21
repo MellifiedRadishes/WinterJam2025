@@ -8,5 +8,7 @@
 light_mask = 2
 position = Vector2(223, 172)
 safe_margin = 32.0
+move_speed = 160.0
+move_speed_with_bag = 144.0
 
 [node name="UI" type="SubViewport" parent="."]
