@@ -25,7 +25,6 @@ texture = ExtResource("2_1nevf")
 [node name="NavigationAgent2D" type="NavigationAgent2D" parent="."]
 avoidance_enabled = true
 avoidance_priority = 0.0
-debug_enabled = true
 
 [node name="IceCube" type="Sprite2D" parent="."]
 z_index = 10
