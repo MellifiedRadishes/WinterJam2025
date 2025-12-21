@@ -4,7 +4,7 @@
 [ext_resource type="Script" uid="uid://c4euut6jpdjf2" path="res://Scripts/Systems/nav_region.gd" id="1_s4cmo"]
 [ext_resource type="TileSet" uid="uid://by7xyuohgr08x" path="res://Art/Environment/Tilesets/Debug/Debug.tres" id="2_pmn2a"]
 [ext_resource type="PackedScene" uid="uid://bymqep6hhodcg" path="res://Game/NPC/zombie.tscn" id="3_pmn2a"]
-[ext_resource type="PackedScene" path="res://Game/Scenes/Systems/Pickup.tscn" id="5_5qdg3"]
+[ext_resource type="PackedScene" uid="uid://cod1aygl4dxw6" path="res://Game/Scenes/Systems/Pickup.tscn" id="5_5qdg3"]
 [ext_resource type="Resource" uid="uid://cmq0fdxo17t2q" path="res://Game/Resources/Items/wood_barrier.tres" id="5_s4cmo"]
 [ext_resource type="Resource" uid="uid://c7afup8sgu052" path="res://Game/Resources/Items/gift_turret.tres" id="6_rxsa3"]
 [ext_resource type="Resource" uid="uid://b6ay1nfkdosq6" path="res://Game/Resources/Items/penguin_mine.tres" id="8_rxsa3"]
@@ -41,23 +41,14 @@ position = Vector2(223, 172)
 collision_layer = 7
 safe_margin = 32.0
 
-[node name="Zombie" parent="." node_paths=PackedStringArray("player") instance=ExtResource("3_pmn2a")]
+[node name="Zombie" parent="." instance=ExtResource("3_pmn2a")]
 position = Vector2(917, 297)
-collision_layer = 7
-collision_mask = 6
-player = NodePath("../Player")
 
-[node name="Zombie2" parent="." node_paths=PackedStringArray("player") instance=ExtResource("3_pmn2a")]
+[node name="Zombie2" parent="." instance=ExtResource("3_pmn2a")]
 position = Vector2(1024, 179)
-collision_layer = 7
-collision_mask = 6
-player = NodePath("../Player")
 
-[node name="Zombie3" parent="." node_paths=PackedStringArray("player") instance=ExtResource("3_pmn2a")]
+[node name="Zombie3" parent="." instance=ExtResource("3_pmn2a")]
 position = Vector2(719, 543)
-collision_layer = 7
-collision_mask = 6
-player = NodePath("../Player")
 
 [node name="Pickup" parent="." instance=ExtResource("5_5qdg3")]
 position = Vector2(418, 287)
