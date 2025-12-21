@@ -6,9 +6,9 @@ class_name Zeus extends Node
 
 @export var all_freeze_state_duration : float
 
-@export var playeronly_freeze_state_duration : float
+@export var enemiesonly_freeze_state_duration : Array[float]
 
-@export var enemiesonly_freeze_state_duration : float
+@export var playeronly_freeze_state_duration : Array[float]
 
 @export_subgroup("Internal")
 
@@ -44,6 +44,10 @@ func _process(delta: float) -> void:
 	game_timer -= delta
 	var mins: float = floor(game_timer / 60)
 	gameplay.timer_label().text = "%02d:%02d" % [mins, game_timer - 60 * mins]
+
+	if Input.is_action_just_pressed("SkipLevel"):
+		gameplay.level_switcher().proceed()
+
 	if game_timer <= 0:
 		match current_state:
 			FreezeState.PLAYERONLY:
@@ -115,14 +119,14 @@ func _handle_freeze_state_set_all() -> void:
 func _handle_freeze_state_set_enemiesonly() -> void:
 	_freeze()
 	player._unfreeze()
-	game_timer = enemiesonly_freeze_state_duration
+	game_timer = enemiesonly_freeze_state_duration[gameplay.level_switcher().level_index]
 	gameplay.timer_label().visible = true
 
 func _handle_freeze_state_set_playeronly() -> void:
 	_unfreeze()
 	player._freeze()
 	_regenerate_nav_mesh()
-	game_timer = playeronly_freeze_state_duration
+	game_timer = playeronly_freeze_state_duration[gameplay.level_switcher().level_index]
 	gameplay.timer_label().visible = true
 
 func _regenerate_nav_mesh() -> void:
