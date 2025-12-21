@@ -14,8 +14,6 @@ class_name Zombie extends CharacterBody2D
 
 @export_subgroup("Target")
 
-@export var player : Player
-
 @onready var nav_agent : NavigationAgent2D = $NavigationAgent2D
 
 @onready var gameplay : Gameplay = get_node("/root/Gameplay")
@@ -29,7 +27,12 @@ func _ready() -> void:
 
 func _physics_process(delta: float) -> void:
 	if active:
-		nav_agent.target_position = player.global_position
+		var player: Player = gameplay.zeus().player
+		if player.gift_bag:
+			nav_agent.target_position = player.gift_bag.global_position
+		else:
+			nav_agent.target_position = player.global_position
+
 		var next_path_pos := nav_agent.get_next_path_position()
 		var direction := global_position.direction_to(next_path_pos)
 

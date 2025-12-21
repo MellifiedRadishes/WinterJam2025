@@ -1,7 +1,7 @@
 [gd_scene load_steps=4 format=3 uid="uid://bymqep6hhodcg"]
 
 [ext_resource type="Script" uid="uid://ddkxhem444d0v" path="res://Scripts/NPC/zombie.gd" id="1_1nevf"]
-[ext_resource type="Texture2D" uid="uid://cr115d7l12ymj" path="res://Art/Player/1x1.png" id="2_dhpgf"]
+[ext_resource type="Texture2D" uid="uid://dxxe2pst3wx7g" path="res://Art/Player/elf-topdown-sprite.png" id="2_1nevf"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_hw0wt"]
 
@@ -14,9 +14,9 @@ script = ExtResource("1_1nevf")
 shape = SubResource("CircleShape2D_hw0wt")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
-modulate = Color(1, 0, 0, 1)
-scale = Vector2(32, 32)
-texture = ExtResource("2_dhpgf")
+rotation = 1.5707964
+scale = Vector2(0.08, 0.08)
+texture = ExtResource("2_1nevf")
 
 [node name="NavigationAgent2D" type="NavigationAgent2D" parent="."]
 avoidance_enabled = true

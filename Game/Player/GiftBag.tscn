@@ -1,15 +1,26 @@
-[gd_scene load_steps=3 format=3 uid="uid://bjmo6wkpk3b3r"]
+[gd_scene load_steps=4 format=3 uid="uid://bjmo6wkpk3b3r"]
 
 [ext_resource type="Script" uid="uid://bfugauijb5alm" path="res://Scripts/Player/gift_bag.gd" id="1_ixyh2"]
 [ext_resource type="Texture2D" uid="uid://cg1iifwgbo086" path="res://Art/Player/gift_bag.png" id="2_lmpik"]
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_lmpik"]
+radius = 47.0
+
 [node name="GiftBag" type="Node2D"]
 script = ExtResource("1_ixyh2")
+max_health = 100.0
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
 texture = ExtResource("2_lmpik")
 
 [node name="StaticBody2D" type="StaticBody2D" parent="."]
+collision_layer = 5
+collision_mask = 4
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="StaticBody2D"]
 polygon = PackedVector2Array(-2, -31, -23, -20, -36, 10, -25, 27, 9, 32, 33, 13, 33, -12, 18, -29)
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+shape = SubResource("CircleShape2D_lmpik")

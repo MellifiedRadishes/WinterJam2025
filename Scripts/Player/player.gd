@@ -14,7 +14,9 @@ class_name Player extends CharacterBody2D
 
 @export var health : float = 100.0
 
-@export var move_speed : float = 144.0
+@export var move_speed : float = 160.0
+
+@export var move_speed_with_bag: float = 144.0
 
 @export_subgroup("Internal")
 
@@ -25,6 +27,8 @@ class_name Player extends CharacterBody2D
 @export var immunity_frame_duration : float = 0.5
 
 @export var active : bool = true
+
+@export var gift_bag_scene: PackedScene
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -43,6 +47,13 @@ func _process(_delta: float) -> void:
 		placing_item = null
 		gameplay.sfx().play("place")
 		gameplay.gameplay_camera().shake(0.08)
+	if Input.is_action_just_pressed("DropBag") and not gift_bag:
+		drop_bag()
+
+func drop_bag() -> void:
+	gift_bag = gift_bag_scene.instantiate()
+	gift_bag.global_position = global_position
+	add_sibling(gift_bag)
 
 func _input(event: InputEvent) -> void:
 	if event is InputEventJoypadMotion or event is InputEventJoypadButton:
@@ -72,7 +83,8 @@ func _physics_process(delta: float) -> void:
 	direction.x = Input.get_action_strength("Right") - Input.get_action_strength("Left")
 	direction.y = Input.get_action_strength("Down") - Input.get_action_strength("Up")
 
-	velocity = direction * move_speed * delta
+	var speed = move_speed if gift_bag else move_speed_with_bag
+	velocity = direction * speed * delta
 	move_and_collide(velocity)
 
 	"""
@@ -102,6 +114,8 @@ func _damage(damage: float) -> void:
 
 func _freeze() -> void:
 	inventory.clear()
+	if not gift_bag:
+		drop_bag()
 	active = false
 
 func _unfreeze() -> void:
