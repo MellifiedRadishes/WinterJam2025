@@ -1,22 +1,25 @@
 class_name LevelSwitcher
 extends Node
 
-@export var default_level: PackedScene
-var level_scene: PackedScene
+@export var levels: Array[PackedScene]
+@onready var level_index: int = 0
+
 var level: Node2D
 
 func _ready() -> void:
-	switch_level(default_level)
+	switch_level(levels[0])
 
 func switch_level(new_level: PackedScene) -> void:
 	if level:
 		level.queue_free()
-	level_scene = new_level
 	level = new_level.instantiate()
 	add_child(level)
 
 func restart() -> void:
-	switch_level(level_scene)
+	switch_level(levels[level_index])
 
 func proceed() -> void:
-	restart()
+	level_index += 1
+	if level_index >= len(levels):
+		return
+	switch_level(levels[level_index])
