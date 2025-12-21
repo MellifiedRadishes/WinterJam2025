@@ -77,7 +77,7 @@ func _physics_process(delta: float) -> void:
 		
 		if distance_since_last_footprint >= footprint_distance_threshold:
 			var footprint = Footprint.new()
-			get_tree().current_scene.add_child(footprint)
+			add_sibling(footprint)
 			gameplay.zeus().footprints.append(footprint)
 			
 			footprint.global_rotation = rotation + PI / 2
