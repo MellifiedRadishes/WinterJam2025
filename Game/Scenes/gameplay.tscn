@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://b3oc6xtf5y1ln" path="res://Scripts/Systems/gameplay.gd" id="1_y5r7p"]
 [ext_resource type="PackedScene" uid="uid://bimiup425pm64" path="res://Game/Scenes/Systems/LevelSwitcher.tscn" id="2_72xvi"]
-[ext_resource type="PackedScene" uid="uid://bd1vod7neypq0" path="res://Game/Scenes/Mike/Debug.tscn" id="3_72xvi"]
+[ext_resource type="PackedScene" uid="uid://bvw88sc3qisle" path="res://Game/Scenes/Mike/Debug2.tscn" id="3_whaa7"]
 [ext_resource type="PackedScene" uid="uid://wsi6j13cja3" path="res://Game/Scenes/Systems/Zeus.tscn" id="5_26m3v"]
 [ext_resource type="Script" uid="uid://cohfilj40nfc6" path="res://Scripts/Systems/gameplay_camera.gd" id="5_aagcq"]
 [ext_resource type="Script" uid="uid://vi7lbsb5kv4b" path="res://Scripts/Systems/sfx.gd" id="6_26m3v"]
@@ -22,7 +22,7 @@ shadow_color = Color(0, 0, 0, 0.6784314)
 script = ExtResource("1_y5r7p")
 
 [node name="LevelSwitcher" parent="." instance=ExtResource("2_72xvi")]
-default_level = ExtResource("3_72xvi")
+default_level = ExtResource("3_whaa7")
 
 [node name="GameplayCamera" type="Camera2D" parent="."]
 scale = Vector2(64, 64)
@@ -45,7 +45,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="GameZeus" parent="." instance=ExtResource("5_26m3v")]
-initial_state = 2
+initial_state = 4
 playeronly_freeze_state_duration = 10.0
 enemiesonly_freeze_state_duration = 15.0
 

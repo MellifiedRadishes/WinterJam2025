@@ -33,7 +33,10 @@ var game_timer: float
 enum FreezeState {
 	NONE,
 	PLAYERONLY,
+	START_PLAYERONLY,
 	ENEMIESONLY,
+	START_ENEMIESONLY,
+	START_ALL,
 	ALL
 }
 
@@ -51,7 +54,7 @@ func _process(delta: float) -> void:
 				pass
 
 			FreezeState.ENEMIESONLY:
-				_switch_freeze_state(FreezeState.PLAYERONLY)
+				_switch_freeze_state(FreezeState.START_PLAYERONLY)
 				pass
 
 			FreezeState.ALL:
@@ -60,7 +63,7 @@ func _process(delta: float) -> void:
 				else:
 					gameplay.level_switcher().proceed()
 				pass
-
+				
 			_:
 				pass
 
@@ -95,7 +98,19 @@ func _switch_freeze_state(state: FreezeState) -> void:
 		FreezeState.PLAYERONLY:
 			_handle_freeze_state_set_playeronly()
 			pass
-
+		
+		FreezeState.START_PLAYERONLY:
+			_handle_freeze_state_set_start_playeronly()
+			pass
+		
+		FreezeState.START_ENEMIESONLY:
+			_handle_freeze_state_set_start_enemiesonly()
+			pass
+			
+		FreezeState.START_ALL:
+			_handle_freeze_state_set_start_all()
+			pass
+			
 		_:
 			pass
 
@@ -113,17 +128,51 @@ func _handle_freeze_state_set_all() -> void:
 	end_level()
 
 func _handle_freeze_state_set_enemiesonly() -> void:
-	_freeze()
 	player._unfreeze()
 	game_timer = enemiesonly_freeze_state_duration
 	gameplay.timer_label().visible = true
 
 func _handle_freeze_state_set_playeronly() -> void:
 	_unfreeze()
-	player._freeze()
 	_regenerate_nav_mesh()
 	game_timer = playeronly_freeze_state_duration
 	gameplay.timer_label().visible = true
+	
+func _handle_freeze_state_set_start_playeronly() -> void:
+	player._freeze()
+	gameplay.timer_label().visible = false
+	
+	player.ice_cube = IceCube.new()
+	player.add_child(player.ice_cube)
+	player.ice_cube.scale = Vector2(0.1, 0.1)
+	player.ice_cube.rotation = -player.rotation
+	
+	for enemy in active_enemies:
+		if enemy and enemy.ice_cube:
+			enemy.ice_cube._set_thawing(true)
+	
+	await get_tree().create_timer(2).timeout
+	_switch_freeze_state(FreezeState.PLAYERONLY)
+
+	
+func _handle_freeze_state_set_start_enemiesonly() -> void:
+	_freeze()
+	gameplay.timer_label().visible = false
+	
+	if player.ice_cube:
+		player.ice_cube._set_thawing(true)
+	
+	for enemy in active_enemies:
+		if enemy and !enemy.ice_cube:
+			enemy.ice_cube = IceCube.new()
+			enemy.ice_cube.global_position = enemy.global_position
+			enemy.ice_cube.scale = Vector2(0.1, 0.1)
+	
+	await get_tree().create_timer(2).timeout
+	_switch_freeze_state(FreezeState.ENEMIESONLY)
+	
+func _handle_freeze_state_set_start_all() -> void:
+	pass
 
 func _regenerate_nav_mesh() -> void:
 	await get_tree().process_frame

@@ -1,14 +1,17 @@
-[gd_scene load_steps=4 format=3 uid="uid://bymqep6hhodcg"]
+[gd_scene load_steps=6 format=3 uid="uid://bymqep6hhodcg"]
 
 [ext_resource type="Script" uid="uid://ddkxhem444d0v" path="res://Scripts/NPC/zombie.gd" id="1_1nevf"]
 [ext_resource type="Texture2D" uid="uid://dxxe2pst3wx7g" path="res://Art/Player/elf-topdown-sprite.png" id="2_1nevf"]
+[ext_resource type="Script" uid="uid://wr78j4vuspjc" path="res://Scripts/Entities/ice_cube.gd" id="3_dhpgf"]
+[ext_resource type="Texture2D" uid="uid://ckwpnx46ey8bh" path="res://Art/Player/icecube.png" id="3_hw0wt"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_hw0wt"]
 
-[node name="Zombie" type="CharacterBody2D"]
+[node name="Zombie" type="CharacterBody2D" node_paths=PackedStringArray("ice_cube")]
 collision_layer = 7
 collision_mask = 6
 script = ExtResource("1_1nevf")
+ice_cube = NodePath("IceCube")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 shape = SubResource("CircleShape2D_hw0wt")
@@ -22,3 +25,11 @@ texture = ExtResource("2_1nevf")
 avoidance_enabled = true
 avoidance_priority = 0.0
 debug_enabled = true
+
+[node name="IceCube" type="Sprite2D" parent="."]
+z_index = 10
+scale = Vector2(0.08, 0.08)
+texture = ExtResource("3_hw0wt")
+script = ExtResource("3_dhpgf")
+on_start = true
+metadata/_custom_type_script = "uid://wr78j4vuspjc"
