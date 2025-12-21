@@ -1,9 +1,10 @@
-[gd_scene load_steps=6 format=3 uid="uid://mwvqmbwtqahn"]
+[gd_scene load_steps=7 format=3 uid="uid://mwvqmbwtqahn"]
 
 [ext_resource type="Script" uid="uid://dxcu7luyyk5jl" path="res://Scripts/Player/player.gd" id="1_m57qa"]
 [ext_resource type="PackedScene" uid="uid://bjmo6wkpk3b3r" path="res://Game/Player/GiftBag.tscn" id="2_vytja"]
 [ext_resource type="PackedScene" uid="uid://b5qjcximb6w0h" path="res://Game/Scenes/Systems/Inventory.tscn" id="3_letr6"]
 [ext_resource type="Texture2D" uid="uid://ih5nawyrpcsh" path="res://Art/Player/player-topdown-sprite.png" id="3_vytja"]
+[ext_resource type="Texture2D" uid="uid://lls7xevry1cr" path="res://Art/Player/santa-sprite-with-bag.png" id="4_segth"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_5gpxt"]
 
@@ -12,6 +13,7 @@ collision_mask = 6
 script = ExtResource("1_m57qa")
 move_speed = 200.0
 move_speed_with_bag = 175.0
+topdown_sprite = ExtResource("3_vytja")
 gift_bag_scene = ExtResource("2_vytja")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
@@ -23,7 +25,7 @@ visibility_layer = 2
 z_index = 1
 rotation = 1.5707964
 scale = Vector2(0.07, 0.07)
-texture = ExtResource("3_vytja")
+texture = ExtResource("4_segth")
 
 [node name="Inventory" parent="." instance=ExtResource("3_letr6")]
 

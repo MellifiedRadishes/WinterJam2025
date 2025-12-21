@@ -1,0 +1,12 @@
+[gd_scene load_steps=2 format=3 uid="uid://bsqwr85ebgqhh"]
+
+[ext_resource type="PackedScene" uid="uid://mwvqmbwtqahn" path="res://Game/Player/player.tscn" id="1_1uwqr"]
+
+[node name="Debug" type="Node2D"]
+
+[node name="Player" parent="." instance=ExtResource("1_1uwqr")]
+light_mask = 2
+position = Vector2(223, 172)
+safe_margin = 32.0
+
+[node name="UI" type="SubViewport" parent="."]

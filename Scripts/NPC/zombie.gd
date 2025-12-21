@@ -12,6 +12,8 @@ class_name Zombie extends CharacterBody2D
 
 @export var max_collisions : int = 5
 
+@export var ice_cube: IceCube
+
 @export_subgroup("Target")
 
 @onready var nav_agent : NavigationAgent2D = $NavigationAgent2D
