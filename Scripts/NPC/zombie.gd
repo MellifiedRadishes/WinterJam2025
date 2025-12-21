@@ -41,7 +41,7 @@ func _physics_process(delta: float) -> void:
 
 		while collision and collision_count < max_collisions:
 			var collider = collision.get_collider()
-			if collider is Player:
+			if collider is Player or collider is WoodenBarricade:
 				collider._damage(damage)
 				break
 			else:
