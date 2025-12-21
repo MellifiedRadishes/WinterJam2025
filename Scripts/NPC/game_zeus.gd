@@ -24,12 +24,18 @@ var nav_region : NavigationRegion2D
 
 var nav_region_obstacles : Array[NavigationRegion2D]
 
+@export var footprints : Array[Footprint]
+
 @onready var failed: bool = false
 
 var game_timer: float
 
 @onready var gameplay: Gameplay = get_node("/root/Gameplay")
 
+"""
+The current match state: who is currently frozen in place?
+Set to START_ENEMIESONLY for initial
+"""
 enum FreezeState {
 	NONE,
 	PLAYERONLY,
@@ -78,6 +84,11 @@ func end_level() -> void:
 
 func start_level() -> void:
 	gameplay = get_node("/root/Gameplay")
+	
+	for footprint in footprints:
+		if footprint:
+			footprint.queue_free()
+		
 	failed = false
 	_switch_freeze_state(initial_state)
 

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://duxjxrevrfmdn"
-path="res://.godot/imported/footprint_temp.png-391b1a3a183c2cf033834bd374c02443.ctex"
+uid="uid://bnu24yvul2nh"
+path="res://.godot/imported/logo.png-a3b6f7cb781cd502cc689f57f6ba7d1d.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Art/Player/footprint_temp.png"
-dest_files=["res://.godot/imported/footprint_temp.png-391b1a3a183c2cf033834bd374c02443.ctex"]
+source_file="res://Art/Promotional/logo.png"
+dest_files=["res://.godot/imported/logo.png-a3b6f7cb781cd502cc689f57f6ba7d1d.ctex"]
 
 [params]
 
