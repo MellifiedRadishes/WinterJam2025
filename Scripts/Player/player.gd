@@ -2,6 +2,8 @@ class_name Player extends CharacterBody2D
 
 @onready var inventory: Inventory = $Inventory
 
+@onready var sprite: Sprite2D = $Sprite2D
+
 @onready var placing_item: Node2D = null
 
 @onready var arms: Node2D = $Arms
@@ -9,6 +11,8 @@ class_name Player extends CharacterBody2D
 @onready var gameplay: Gameplay = $/root/Gameplay
 
 @onready var gift_bag: GiftBag = null
+
+@export var topdown_sprite : Texture2D
 
 @export_subgroup("Attributes")
 
@@ -30,6 +34,8 @@ class_name Player extends CharacterBody2D
 
 @export var gift_bag_scene: PackedScene
 
+@export var ice_cube: IceCube
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	gameplay.gameplay_camera().player = self
@@ -48,6 +54,7 @@ func _process(_delta: float) -> void:
 		placing_item = null
 		gameplay.sfx().play("place")
 		gameplay.gameplay_camera().shake(0.08)
+		
 	if Input.is_action_just_pressed("DropBag") and not gift_bag:
 		drop_bag()
 
@@ -55,6 +62,7 @@ func drop_bag() -> void:
 	gift_bag = gift_bag_scene.instantiate()
 	gift_bag.global_position = global_position
 	add_sibling(gift_bag)
+	sprite.texture = topdown_sprite
 
 func _input(event: InputEvent) -> void:
 	if event is InputEventJoypadMotion or event is InputEventJoypadButton:

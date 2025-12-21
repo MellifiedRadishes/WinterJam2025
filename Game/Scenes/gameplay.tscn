@@ -46,7 +46,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="GameZeus" parent="." instance=ExtResource("5_26m3v")]
-initial_state = 2
+initial_state = 4
 enemiesonly_freeze_state_duration = Array[float]([20.0, 30.0])
 playeronly_freeze_state_duration = Array[float]([8.0, 15.0])
 

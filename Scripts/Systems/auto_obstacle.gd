@@ -7,3 +7,4 @@ func _ready() -> void:
 
 func _cleanup():
 	gameplay.zeus().active_obstacles.erase(self)
+	
