@@ -73,7 +73,7 @@ func _process(delta: float) -> void:
 				else:
 					gameplay.level_switcher().proceed()
 				pass
-				
+
 			_:
 				pass
 
@@ -84,11 +84,11 @@ func end_level() -> void:
 
 func start_level() -> void:
 	gameplay = get_node("/root/Gameplay")
-	
+
 	for footprint in footprints:
 		if footprint:
 			footprint.queue_free()
-		
+
 	failed = false
 	_switch_freeze_state(initial_state)
 
@@ -113,19 +113,19 @@ func _switch_freeze_state(state: FreezeState) -> void:
 		FreezeState.PLAYERONLY:
 			_handle_freeze_state_set_playeronly()
 			pass
-		
+
 		FreezeState.START_PLAYERONLY:
 			_handle_freeze_state_set_start_playeronly()
 			pass
-		
+
 		FreezeState.START_ENEMIESONLY:
 			_handle_freeze_state_set_start_enemiesonly()
 			pass
-			
+
 		FreezeState.START_ALL:
 			_handle_freeze_state_set_start_all()
 			pass
-			
+
 		_:
 			pass
 
@@ -152,40 +152,40 @@ func _handle_freeze_state_set_playeronly() -> void:
 	_regenerate_nav_mesh()
 	game_timer = playeronly_freeze_state_duration[gameplay.level_switcher().level_index]
 	gameplay.timer_label().visible = true
-	
+
 func _handle_freeze_state_set_start_playeronly() -> void:
 	player._freeze()
 	gameplay.timer_label().visible = false
-	
+
 	player.ice_cube = IceCube.new()
 	player.add_child(player.ice_cube)
 	player.ice_cube.scale = Vector2(0.1, 0.1)
 	player.ice_cube.rotation = -player.rotation
-	
+
 	for enemy in active_enemies:
 		if enemy and enemy.ice_cube:
 			enemy.ice_cube._set_thawing(true)
-	
+
 	await get_tree().create_timer(2).timeout
 	_switch_freeze_state(FreezeState.PLAYERONLY)
 
-	
+
 func _handle_freeze_state_set_start_enemiesonly() -> void:
 	_freeze()
 	gameplay.timer_label().visible = false
-	
+
 	if player.ice_cube:
 		player.ice_cube._set_thawing(true)
-	
+
 	for enemy in active_enemies:
 		if enemy and !enemy.ice_cube:
 			enemy.ice_cube = IceCube.new()
 			enemy.ice_cube.global_position = enemy.global_position
 			enemy.ice_cube.scale = Vector2(0.1, 0.1)
-	
+
 	await get_tree().create_timer(2).timeout
 	_switch_freeze_state(FreezeState.ENEMIESONLY)
-	
+
 func _handle_freeze_state_set_start_all() -> void:
 	pass
 
@@ -194,8 +194,9 @@ func _regenerate_nav_mesh() -> void:
 	var source_geometry = NavigationMeshSourceGeometryData2D.new()
 
 	for obstacle: NavigationObstacle2D in active_obstacles:
-		obstacle.add_to_group("navigation")
-		source_geometry.add_projected_obstruction(global_vertices(obstacle), true)
+		if obstacle:
+			obstacle.add_to_group("navigation")
+			source_geometry.add_projected_obstruction(global_vertices(obstacle), true)
 
 	var nav_poly = nav_region.navigation_polygon
 	NavigationServer2D.parse_source_geometry_data(nav_region.navigation_polygon, source_geometry, nav_region)

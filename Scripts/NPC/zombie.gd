@@ -68,22 +68,22 @@ func _physics_process(delta: float) -> void:
 				break
 			else:
 				collision_count += 1
-		
+
 		"""
 		Footprints
 		"""
 		distance_since_last_footprint += last_position.distance_to(global_position)
 		last_position = global_position
-		
+
 		if distance_since_last_footprint >= footprint_distance_threshold:
 			var footprint = Footprint.new()
 			add_sibling(footprint)
 			gameplay.zeus().footprints.append(footprint)
-			
+
 			footprint.global_rotation = rotation + PI / 2
 			footprint.scale = footprint_scale
 			var forward_vector = Vector2(cos(rotation), sin(rotation))
-			
+
 			if right_footprint:
 				footprint._flip_footprint()
 				var right = Vector2(-forward_vector.y, forward_vector.x)
@@ -91,7 +91,7 @@ func _physics_process(delta: float) -> void:
 			else:
 				var left = Vector2(forward_vector.y, -forward_vector.x)
 				footprint.global_position = global_position + left * footprint_offset
-				
+
 			right_footprint = !right_footprint
 			distance_since_last_footprint = 0
 

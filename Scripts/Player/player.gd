@@ -56,7 +56,7 @@ func _ready() -> void:
 	gameplay.gameplay_camera().player = self
 	gameplay.zeus().player = self
 	gameplay.zeus().start_level()
-	
+
 	last_position = global_position
 	right_footprint = true if randi() % 2 == 0 else false
 
@@ -71,7 +71,7 @@ func _process(_delta: float) -> void:
 		placing_item = null
 		gameplay.sfx().play("place")
 		gameplay.gameplay_camera().shake(0.08)
-		
+
 	if Input.is_action_just_pressed("DropBag") and not gift_bag:
 		drop_bag()
 
@@ -130,22 +130,22 @@ func _physics_process(delta: float) -> void:
 		elapsed_immunity -= delta
 		if elapsed_immunity <= 0.0:
 			immunity_frame = false
-			
+
 	"""
 	Footprints
 	"""
 	distance_since_last_footprint += last_position.distance_to(global_position)
 	last_position = global_position
-	
+
 	if distance_since_last_footprint >= footprint_distance_threshold:
 		var footprint = Footprint.new()
 		add_sibling(footprint)
 		gameplay.zeus().footprints.append(footprint)
-		
+
 		footprint.global_rotation = rotation + PI / 2
 		footprint.scale = footprint_scale
 		var forward_vector = Vector2(cos(rotation), sin(rotation))
-		
+
 		if right_footprint:
 			footprint._flip_footprint()
 			var right = Vector2(-forward_vector.y, forward_vector.x)
@@ -153,7 +153,7 @@ func _physics_process(delta: float) -> void:
 		else:
 			var left = Vector2(forward_vector.y, -forward_vector.x)
 			footprint.global_position = global_position + left * footprint_offset
-			
+
 		right_footprint = !right_footprint
 		distance_since_last_footprint = 0
 

@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://ckwpnx46ey8bh" path="res://Art/Player/icecube.png" id="3_hw0wt"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_hw0wt"]
+radius = 16.0
 
 [node name="Zombie" type="CharacterBody2D" node_paths=PackedStringArray("ice_cube")]
 collision_layer = 7

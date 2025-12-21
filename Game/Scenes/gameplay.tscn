@@ -1,14 +1,19 @@
-[gd_scene load_steps=15 format=3 uid="uid://c6neskjh1y77k"]
+[gd_scene load_steps=20 format=3 uid="uid://c6neskjh1y77k"]
 
 [ext_resource type="Script" uid="uid://b3oc6xtf5y1ln" path="res://Scripts/Systems/gameplay.gd" id="1_y5r7p"]
 [ext_resource type="PackedScene" uid="uid://bimiup425pm64" path="res://Game/Scenes/Systems/LevelSwitcher.tscn" id="2_72xvi"]
 [ext_resource type="PackedScene" uid="uid://begihjp3ojm5q" path="res://Game/Scenes/Levels/Level0.tscn" id="3_whaa7"]
 [ext_resource type="PackedScene" uid="uid://3kp4vhrg58mk" path="res://Game/Scenes/Levels/Level1.tscn" id="4_ab1ed"]
+[ext_resource type="PackedScene" uid="uid://ca0j32uj6thbv" path="res://Game/Scenes/Levels/Level2.tscn" id="5_05th3"]
 [ext_resource type="PackedScene" uid="uid://wsi6j13cja3" path="res://Game/Scenes/Systems/Zeus.tscn" id="5_26m3v"]
 [ext_resource type="Script" uid="uid://cohfilj40nfc6" path="res://Scripts/Systems/gameplay_camera.gd" id="5_aagcq"]
 [ext_resource type="Script" uid="uid://vi7lbsb5kv4b" path="res://Scripts/Systems/sfx.gd" id="6_26m3v"]
+[ext_resource type="PackedScene" uid="uid://5lpqyutwwgw1" path="res://Game/Scenes/Levels/Level3.tscn" id="6_l6oqt"]
+[ext_resource type="PackedScene" uid="uid://dhftqtsrtibyl" path="res://Game/Scenes/Levels/Level4.tscn" id="7_o0gvu"]
 [ext_resource type="AudioStream" uid="uid://cvyb7wtcv4drj" path="res://SFX/pickup.wav" id="7_qjl2h"]
+[ext_resource type="PackedScene" uid="uid://bsr1v066l2lr7" path="res://Game/Scenes/Levels/Level5.tscn" id="8_evl4b"]
 [ext_resource type="AudioStream" uid="uid://du5v2psa45i8w" path="res://SFX/explosion.wav" id="8_kyf4f"]
+[ext_resource type="PackedScene" uid="uid://bciuda4kxoouv" path="res://Game/Scenes/Levels/Level6.tscn" id="9_jldnb"]
 [ext_resource type="AudioStream" uid="uid://b7y1yv0h7inl" path="res://SFX/shot.wav" id="9_qwr8y"]
 [ext_resource type="AudioStream" uid="uid://bwh32mxvgmfl6" path="res://SFX/hold.wav" id="10_qwr8y"]
 [ext_resource type="AudioStream" uid="uid://broyfqvnsns6r" path="res://SFX/place.wav" id="11_whaa7"]
@@ -23,7 +28,7 @@ shadow_color = Color(0, 0, 0, 0.6784314)
 script = ExtResource("1_y5r7p")
 
 [node name="LevelSwitcher" parent="." instance=ExtResource("2_72xvi")]
-levels = Array[PackedScene]([ExtResource("3_whaa7"), ExtResource("4_ab1ed")])
+levels = Array[PackedScene]([ExtResource("3_whaa7"), ExtResource("4_ab1ed"), ExtResource("5_05th3"), ExtResource("6_l6oqt"), ExtResource("7_o0gvu"), ExtResource("8_evl4b"), ExtResource("9_jldnb")])
 
 [node name="GameplayCamera" type="Camera2D" parent="."]
 scale = Vector2(64, 64)
@@ -47,8 +52,8 @@ vertical_alignment = 1
 
 [node name="GameZeus" parent="." instance=ExtResource("5_26m3v")]
 initial_state = 4
-enemiesonly_freeze_state_duration = Array[float]([15.0, 30.0])
-playeronly_freeze_state_duration = Array[float]([15.0, 15.0])
+enemiesonly_freeze_state_duration = Array[float]([15.0, 30.0, 40.0, 20.0, 17.0, 35.0, 20.0])
+playeronly_freeze_state_duration = Array[float]([15.0, 15.0, 30.0, 25.0, 20.0, 30.0, 60.0])
 
 [node name="SFX" type="Node" parent="."]
 script = ExtResource("6_26m3v")

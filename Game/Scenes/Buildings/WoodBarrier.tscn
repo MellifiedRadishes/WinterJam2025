@@ -21,6 +21,7 @@ texture = ExtResource("1_gnfvk")
 collision_layer = 4
 collision_mask = 6
 script = ExtResource("1_u3sm4")
+health = 450.0
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="StaticBody2D"]
 build_mode = 1

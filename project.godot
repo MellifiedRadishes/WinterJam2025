@@ -110,3 +110,7 @@ SkipLevel={
 [navigation]
 
 2d/default_edge_connection_margin=32.0
+
+[rendering]
+
+environment/defaults/default_clear_color=Color(0.11, 0.08653334, 0.066, 1)

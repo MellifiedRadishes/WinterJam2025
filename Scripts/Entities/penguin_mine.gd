@@ -20,14 +20,12 @@ func explode() -> void:
 
 func _process(delta: float) -> void:
 	if gameplay.zeus().current_state == Zeus.FreezeState.PLAYERONLY:
-		var enemies = gameplay.zeus().active_enemies
 		var closest_enemy_distance: float = INF
-		for enemy: Node2D in enemies:
-			if not enemy:
-				continue
-			var distance: float = enemy.global_position.distance_to(global_position)
-			if distance < closest_enemy_distance:
-				closest_enemy_distance = distance
+		for enemy: Node2D in gameplay.zeus().active_enemies:
+			if enemy:
+				var distance: float = enemy.global_position.distance_to(global_position)
+				if distance < closest_enemy_distance:
+					closest_enemy_distance = distance
 		if closest_enemy_distance < max_proximity:
 			timer -= delta
 			sprite.animation = "beep"

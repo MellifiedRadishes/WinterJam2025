@@ -10,7 +10,7 @@ extends Node2D
 
 @export var max_timer: float
 
-@onready var timer = max_timer
+@onready var timer = randf_range(0, max_timer)
 
 @onready var sprite = $AnimatedSprite2D
 
@@ -33,22 +33,20 @@ func _process(delta: float) -> void:
 		timer -= delta
 	if timer <= 0.0 and enemies_present:
 		shoot()
-		timer = max_timer
+		timer = max_timer * randf_range(0.98, 1.03)
 
 func _physics_process(_delta: float) -> void:
 	if not active:
 		return
 
-	var enemies = gameplay.zeus().active_enemies
 	var closest_enemy: Node2D = null
 	var closest_enemy_distance: float = INF
-	for enemy: Node2D in enemies:
-		if not enemy:
-			continue
-		var distance: float = enemy.global_position.distance_to(global_position)
-		if distance < closest_enemy_distance:
-			closest_enemy_distance = distance
-			closest_enemy = enemy
+	for enemy: Zombie in gameplay.zeus().active_enemies:
+		if enemy:
+			var distance: float = enemy.global_position.distance_to(global_position)
+			if distance < closest_enemy_distance:
+				closest_enemy_distance = distance
+				closest_enemy = enemy
 	if closest_enemy:
 		enemies_present = true
 		look_at(closest_enemy.global_position)

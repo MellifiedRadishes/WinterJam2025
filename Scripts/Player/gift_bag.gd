@@ -15,7 +15,8 @@ extends Node
 
 func _physics_process(delta: float) -> void:
 	immunity_time -= delta
-	$Sprite2D.self_modulate = Color(1, 1, 1, clampf(1 - immunity_time, 0, 1))
+	var gray = clampf(1 - immunity_time, 0, 1)
+	$Sprite2D.self_modulate = Color(gray, gray, gray, 1)
 	if immunity_time <= 0 and health > 0.0:
 		for body in $Area2D.get_overlapping_bodies():
 			if body is Zombie:
