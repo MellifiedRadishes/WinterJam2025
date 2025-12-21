@@ -1,0 +1,15 @@
+[gd_scene load_steps=3 format=3 uid="uid://bjmo6wkpk3b3r"]
+
+[ext_resource type="Script" uid="uid://bfugauijb5alm" path="res://Scripts/Player/gift_bag.gd" id="1_ixyh2"]
+[ext_resource type="Texture2D" uid="uid://cg1iifwgbo086" path="res://Art/Player/gift_bag.png" id="2_lmpik"]
+
+[node name="GiftBag" type="Node2D"]
+script = ExtResource("1_ixyh2")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_lmpik")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="."]
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="StaticBody2D"]
+polygon = PackedVector2Array(-2, -31, -23, -20, -36, 10, -25, 27, 9, 32, 33, 13, 33, -12, 18, -29)

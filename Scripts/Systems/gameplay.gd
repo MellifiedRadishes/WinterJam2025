@@ -12,3 +12,6 @@ func ui_layer() -> CanvasLayer:
 
 func zeus() -> Zeus:
 	return get_node("GameZeus")
+
+func sfx() -> SFX:
+	return get_node("SFX")

@@ -18,12 +18,13 @@ class_name Zombie extends CharacterBody2D
 
 @onready var nav_agent : NavigationAgent2D = $NavigationAgent2D
 
+@onready var gameplay : Gameplay = get_node("/root/Gameplay")
+
 var has_target : bool = false
 
 var active : bool = true
 
 func _ready() -> void:
-	var gameplay: Gameplay = get_node("/root/Gameplay")
 	gameplay.zeus().active_enemies.append(self)
 
 func _physics_process(delta: float) -> void:
@@ -45,6 +46,11 @@ func _physics_process(delta: float) -> void:
 				break
 			else:
 				collision_count += 1
+
+func _process(_delta: float) -> void:
+	if health <= 0.0:
+		gameplay.zeus().active_enemies.erase(self)
+		queue_free()
 
 func _freeze() -> void:
 	active = false

@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="InventoryItem" load_steps=5 format=3 uid="uid://c7afup8sgu052"]
+
+[ext_resource type="Texture2D" uid="uid://dv2xliwfksc88" path="res://Art/Environment/Entities/Pickups/gift_turret.png" id="1_oetuc"]
+[ext_resource type="PackedScene" uid="uid://pc4vb5ux2j22" path="res://Game/Scenes/Buildings/GiftTurret.tscn" id="2_oetuc"]
+[ext_resource type="Script" uid="uid://ddna778y4radk" path="res://Scripts/Player/inventory_item.gd" id="3_q8k5a"]
+[ext_resource type="Texture2D" uid="uid://cphrbe16m1njj" path="res://Art/Inventory/gift_turret.png" id="4_d1ko7"]
+
+[resource]
+script = ExtResource("3_q8k5a")
+name = "Gift Turret"
+sprite = ExtResource("4_d1ko7")
+pickup_sprite = ExtResource("1_oetuc")
+place_scene = ExtResource("2_oetuc")
+metadata/_custom_type_script = "uid://ddna778y4radk"

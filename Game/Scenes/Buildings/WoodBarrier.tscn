@@ -22,6 +22,10 @@ collision_layer = 4
 collision_mask = 6
 script = ExtResource("1_u3sm4")
 
+[node name="StaticBody2D" type="StaticBody2D" parent="."]
+collision_layer = 3
+collision_mask = 3
+
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="StaticBody2D"]
 build_mode = 1
 polygon = PackedVector2Array(53, -8, 54, 12, -56, 9, -53, -11)
@@ -39,3 +43,6 @@ navigation_polygon = SubResource("NavigationPolygon_u3sm4")
 enter_cost = 5.0
 travel_cost = 0.001
 script = ExtResource("3_5sw80")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_gnfvk")

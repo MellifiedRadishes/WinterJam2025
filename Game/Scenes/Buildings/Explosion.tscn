@@ -1,0 +1,42 @@
+[gd_scene load_steps=6 format=3 uid="uid://m8o3hgdj36vw"]
+
+[ext_resource type="Script" uid="uid://dhsj032f5juoa" path="res://Scripts/Entities/explosion.gd" id="1_m3psl"]
+[ext_resource type="Texture2D" uid="uid://baa823ie138m3" path="res://Art/Environment/Entities/Buildings/explosion1.png" id="2_w2nkb"]
+[ext_resource type="Texture2D" uid="uid://bhbnxmwsnn2p" path="res://Art/Environment/Entities/Buildings/explosion2.png" id="3_m3psl"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_yghib"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_w2nkb")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_m3psl")
+}],
+"loop": true,
+"name": &"default",
+"speed": 15.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_epeth"]
+radius = 154.54773
+
+[node name="Explosion" type="Node2D"]
+script = ExtResource("1_m3psl")
+max_timer = 0.4
+damage = 80.0
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+z_index = 3
+sprite_frames = SubResource("SpriteFrames_yghib")
+autoplay = "default"
+frame = 1
+frame_progress = 0.7201152
+offset = Vector2(-2.805, 0)
+
+[node name="Area2D" type="Area2D" parent="."]
+collision_layer = 5
+collision_mask = 5
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+shape = SubResource("CircleShape2D_epeth")

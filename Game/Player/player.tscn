@@ -9,6 +9,12 @@
 [node name="Player" type="CharacterBody2D" groups=["player"]]
 collision_mask = 6
 script = ExtResource("1_m57qa")
+health = null
+move_speed = null
+immunity_frame = null
+elapsed_immunity = null
+immunity_frame_duration = null
+active = null
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 shape = SubResource("CircleShape2D_5gpxt")
