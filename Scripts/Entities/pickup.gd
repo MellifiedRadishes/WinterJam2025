@@ -11,7 +11,7 @@ extends Node
 
 func _ready() -> void:
 	var rect: RectangleShape2D = collision_shape.shape
-	rect.size = item.pickup_sprite.get_size() * 2
+	rect.size = item.pickup_sprite.get_size() * 1.8
 	sprite.texture = item.pickup_sprite
 
 func hit(body: Node2D) -> void:

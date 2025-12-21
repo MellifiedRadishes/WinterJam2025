@@ -22,6 +22,10 @@ var active_obstacles: Array[NavigationObstacle2D]
 
 var nav_region : NavigationRegion2D
 
+@onready var failed: bool = false
+
+var game_timer: float
+
 @onready var gameplay: Gameplay = get_node("/root/Gameplay")
 
 enum FreezeState {
@@ -32,8 +36,38 @@ enum FreezeState {
 }
 
 func _ready() -> void:
+	start_level()
+
+func _process(delta: float) -> void:
+	game_timer -= delta
+	var mins: float = floor(game_timer / 60)
+	gameplay.timer_label().text = "%02d:%02d" % [mins, game_timer - 60 * mins]
+	if game_timer <= 0:
+		match current_state:
+			FreezeState.PLAYERONLY:
+				_switch_freeze_state(FreezeState.ENEMIESONLY)
+				pass
+
+			FreezeState.ENEMIESONLY:
+				_switch_freeze_state(FreezeState.ALL)
+				pass
+
+			FreezeState.ALL:
+				if failed:
+					gameplay.level_switcher().restart()
+				else:
+					gameplay.level_switcher().proceed()
+				pass
+
+			_:
+				pass
+
+func start_level() -> void:
 	_switch_freeze_state(initial_state)
-	pass
+
+func fail() -> void:
+	failed = true
+	_switch_freeze_state(FreezeState.ALL)
 
 func _switch_freeze_state(state: FreezeState) -> void:
 	if state != current_state:
@@ -64,21 +98,21 @@ func global_vertices(obstacle: NavigationObstacle2D) -> PackedVector2Array:
 	return vertices
 
 func _handle_freeze_state_set_all() -> void:
+	game_timer = 2.0
+	gameplay.timer_label().visible = false
 	_freeze()
 
 func _handle_freeze_state_set_enemiesonly() -> void:
 	_unfreeze()
 	player._freeze()
-	_wait_freeze_state_elapsed(enemiesonly_freeze_state_duration, FreezeState.ALL)
+	game_timer = enemiesonly_freeze_state_duration
+	gameplay.timer_label().visible = true
 
 func _handle_freeze_state_set_playeronly() -> void:
 	_freeze()
 	player._unfreeze()
-	_wait_freeze_state_elapsed(playeronly_freeze_state_duration, FreezeState.ENEMIESONLY)
-
-func _wait_freeze_state_elapsed(duration: float, next_freeze_state : FreezeState) -> void:
-	await get_tree().create_timer(duration).timeout
-	_switch_freeze_state(next_freeze_state)
+	game_timer = playeronly_freeze_state_duration
+	gameplay.timer_label().visible = true
 
 func _freeze() -> void:
 	for enemy in active_enemies:

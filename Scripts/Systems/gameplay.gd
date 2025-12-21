@@ -15,3 +15,6 @@ func zeus() -> Zeus:
 
 func sfx() -> SFX:
 	return get_node("SFX")
+
+func timer_label() -> Label:
+	return get_node("UILayer/TimerLabel")
