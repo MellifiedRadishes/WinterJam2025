@@ -22,6 +22,8 @@ var active_obstacles: Array[NavigationObstacle2D]
 
 var nav_region : NavigationRegion2D
 
+var nav_region_obstacles : Array[NavigationRegion2D]
+
 enum FreezeState {
 	NONE,
 	PLAYERONLY,
@@ -69,24 +71,28 @@ func _handle_freeze_state_set_enemiesonly() -> void:
 	_wait_freeze_state_elapsed(enemiesonly_freeze_state_duration, FreezeState.PLAYERONLY)
 
 func _handle_freeze_state_set_playeronly() -> void:
-	var source_geometry = NavigationMeshSourceGeometryData2D.new()
-	
-	for obstacle: NavigationObstacle2D in active_obstacles:
-		source_geometry.add_projected_obstruction(global_vertices(obstacle), true)
-
-	var new_nav_mesh := NavigationPolygon.new()
-	NavigationServer2D.bake_from_source_geometry_data(new_nav_mesh, source_geometry)
-	nav_region.navigation_polygon = new_nav_mesh
-	nav_region.bake_navigation_polygon()
-	
 	_unfreeze()
-	player._freeze()
+	player._freeze() 
 	
+	_regenerate_nav_mesh()
 	_wait_freeze_state_elapsed(playeronly_freeze_state_duration, FreezeState.ENEMIESONLY)
 
 func _wait_freeze_state_elapsed(duration: float, next_freeze_state : FreezeState) -> void:
 	await get_tree().create_timer(duration).timeout
 	_switch_freeze_state(next_freeze_state)
+	
+func _regenerate_nav_mesh() -> void:
+	await get_tree().process_frame
+	var source_geometry = NavigationMeshSourceGeometryData2D.new()
+	
+	for obstacle: NavigationObstacle2D in active_obstacles:
+		obstacle.add_to_group("navigation")
+		source_geometry.add_projected_obstruction(global_vertices(obstacle), true)
+
+	var nav_poly = nav_region.navigation_polygon
+	NavigationServer2D.parse_source_geometry_data(nav_region.navigation_polygon, source_geometry, nav_region)
+	NavigationServer2D.bake_from_source_geometry_data(nav_poly, source_geometry)
+	nav_region.navigation_polygon = nav_poly
 
 func _freeze() -> void:
 	for enemy in active_enemies:

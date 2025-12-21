@@ -1,14 +1,16 @@
-[gd_scene load_steps=5 format=3 uid="uid://cqqfdv1vs8wgj"]
+[gd_scene load_steps=6 format=3 uid="uid://cqqfdv1vs8wgj"]
 
 [ext_resource type="Texture2D" uid="uid://7wlx37rhs4qi" path="res://Art/Environment/Entities/Buildings/wood_barrier.png" id="1_gnfvk"]
+[ext_resource type="Script" uid="uid://cdx0bkbbjag0f" path="res://Scripts/Entities/wooden_barricade.gd" id="1_u3sm4"]
 [ext_resource type="Script" uid="uid://ch0000wh1r55a" path="res://Scripts/Systems/auto_obstacle.gd" id="2_jx6ao"]
-[ext_resource type="Script" path="res://Scripts/Systems/nav_region.gd" id="3_5sw80"]
+[ext_resource type="Script" uid="uid://d2apxfoyehvsf" path="res://Scripts/Systems/nav_region_obstacle.gd" id="3_5sw80"]
 
 [sub_resource type="NavigationPolygon" id="NavigationPolygon_u3sm4"]
-vertices = PackedVector2Array(44.609375, 3.8125, -47.296875, 2.203125, -46.476563, -3, 44.367188, -3)
+vertices = PackedVector2Array(49.796875, 8.8984375, -53.140625, 7.1015625, -50.726563, -8, 49.179688, -8)
 polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
 outlines = Array[PackedVector2Array]([PackedVector2Array(-55, -13, 54, -13, 55, 14, -59, 12)])
 source_geometry_group_name = &"navigation"
+agent_radius = 5.0
 
 [node name="WoodBarrier" type="Node2D"]
 
@@ -18,13 +20,15 @@ texture = ExtResource("1_gnfvk")
 [node name="StaticBody2D" type="StaticBody2D" parent="." groups=["navigation"]]
 collision_layer = 4
 collision_mask = 6
+script = ExtResource("1_u3sm4")
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="StaticBody2D"]
 build_mode = 1
 polygon = PackedVector2Array(53, -8, 54, 12, -56, 9, -53, -11)
 
 [node name="NavigationObstacle2D" type="NavigationObstacle2D" parent="."]
-vertices = PackedVector2Array(-53, -11, 53, -8, 53, -8, 54, 12, -56, 9)
+position = Vector2(-1, -2)
+vertices = PackedVector2Array(-62, -24, 67, -23, 69, 32, -70, 26)
 affect_navigation_mesh = true
 carve_navigation_mesh = true
 avoidance_layers = 0
@@ -32,6 +36,6 @@ script = ExtResource("2_jx6ao")
 
 [node name="NavRegion" type="NavigationRegion2D" parent="."]
 navigation_polygon = SubResource("NavigationPolygon_u3sm4")
-enter_cost = 10.0
-travel_cost = 0.0
+enter_cost = 5.0
+travel_cost = 0.001
 script = ExtResource("3_5sw80")

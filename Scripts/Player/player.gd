@@ -90,6 +90,7 @@ func _physics_process(delta: float) -> void:
 func _damage(damage: float) -> void:
 	if !immunity_frame:
 		health -= damage
+		print(health)
 		immunity_frame = true
 		elapsed_immunity = immunity_frame_duration
 

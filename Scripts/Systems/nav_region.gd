@@ -5,3 +5,4 @@ extends NavigationRegion2D
 
 func _ready():
 	gameplay.zeus().nav_region = self
+	navigation_polygon.source_geometry_group_name = "navigation"
