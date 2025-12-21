@@ -29,7 +29,7 @@ func shoot() -> void:
 	gameplay.gameplay_camera().shake(0.12)
 
 func _process(delta: float) -> void:
-	if gameplay.zeus().current_state == Zeus.FreezeState.ENEMIESONLY:
+	if gameplay.zeus().current_state == Zeus.FreezeState.PLAYERONLY:
 		timer -= delta
 	if timer <= 0.0 and enemies_present:
 		shoot()

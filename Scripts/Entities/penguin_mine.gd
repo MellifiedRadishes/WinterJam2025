@@ -19,7 +19,7 @@ func explode() -> void:
 	queue_free()
 
 func _process(delta: float) -> void:
-	if gameplay.zeus().current_state == Zeus.FreezeState.ENEMIESONLY:
+	if gameplay.zeus().current_state == Zeus.FreezeState.PLAYERONLY:
 		var enemies = gameplay.zeus().active_enemies
 		var closest_enemy_distance: float = INF
 		for enemy: Node2D in enemies:

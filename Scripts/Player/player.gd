@@ -34,6 +34,7 @@ class_name Player extends CharacterBody2D
 func _ready() -> void:
 	gameplay.gameplay_camera().player = self
 	gameplay.zeus().player = self
+	gameplay.zeus().start_level()
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:

@@ -23,6 +23,7 @@ var has_target : bool = false
 var active : bool = true
 
 func _ready() -> void:
+	_freeze()
 	gameplay.zeus().active_enemies.append(self)
 
 func _physics_process(delta: float) -> void:

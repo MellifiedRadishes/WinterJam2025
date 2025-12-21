@@ -4,6 +4,6 @@ extends NavigationObstacle2D
 
 func _ready() -> void:
 	gameplay.zeus().active_obstacles.append(self)
-	
+
 func _cleanup():
 	gameplay.zeus().active_obstacles.erase(self)

@@ -47,11 +47,11 @@ func _process(delta: float) -> void:
 	if game_timer <= 0:
 		match current_state:
 			FreezeState.PLAYERONLY:
-				_switch_freeze_state(FreezeState.ENEMIESONLY)
+				_switch_freeze_state(FreezeState.ALL)
 				pass
 
 			FreezeState.ENEMIESONLY:
-				_switch_freeze_state(FreezeState.ALL)
+				_switch_freeze_state(FreezeState.PLAYERONLY)
 				pass
 
 			FreezeState.ALL:
@@ -64,7 +64,14 @@ func _process(delta: float) -> void:
 			_:
 				pass
 
+func end_level() -> void:
+	active_enemies.clear()
+	active_obstacles.clear()
+	nav_region_obstacles.clear()
+
 func start_level() -> void:
+	gameplay = get_node("/root/Gameplay")
+	failed = false
 	_switch_freeze_state(initial_state)
 
 func fail() -> void:
@@ -103,7 +110,7 @@ func _handle_freeze_state_set_all() -> void:
 	game_timer = 2.0
 	gameplay.timer_label().visible = false
 	_freeze()
-	_wait_freeze_state_elapsed(all_freeze_state_duration, FreezeState.ENEMIESONLY)
+	end_level()
 
 func _handle_freeze_state_set_enemiesonly() -> void:
 	_freeze()
@@ -113,15 +120,15 @@ func _handle_freeze_state_set_enemiesonly() -> void:
 
 func _handle_freeze_state_set_playeronly() -> void:
 	_unfreeze()
-	player._freeze() 
+	player._freeze()
 	_regenerate_nav_mesh()
 	game_timer = playeronly_freeze_state_duration
 	gameplay.timer_label().visible = true
-	
+
 func _regenerate_nav_mesh() -> void:
 	await get_tree().process_frame
 	var source_geometry = NavigationMeshSourceGeometryData2D.new()
-	
+
 	for obstacle: NavigationObstacle2D in active_obstacles:
 		obstacle.add_to_group("navigation")
 		source_geometry.add_projected_obstruction(global_vertices(obstacle), true)
