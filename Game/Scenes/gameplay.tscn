@@ -1,10 +1,17 @@
-[gd_scene load_steps=6 format=3 uid="uid://c6neskjh1y77k"]
+[gd_scene load_steps=13 format=3 uid="uid://c6neskjh1y77k"]
 
 [ext_resource type="Script" uid="uid://b3oc6xtf5y1ln" path="res://Scripts/Systems/gameplay.gd" id="1_y5r7p"]
 [ext_resource type="PackedScene" uid="uid://bimiup425pm64" path="res://Game/Scenes/Systems/LevelSwitcher.tscn" id="2_72xvi"]
 [ext_resource type="PackedScene" uid="uid://bd1vod7neypq0" path="res://Game/Scenes/Mike/Debug.tscn" id="3_72xvi"]
 [ext_resource type="PackedScene" uid="uid://wsi6j13cja3" path="res://Game/Scenes/Systems/Zeus.tscn" id="5_26m3v"]
 [ext_resource type="Script" uid="uid://cohfilj40nfc6" path="res://Scripts/Systems/gameplay_camera.gd" id="5_aagcq"]
+[ext_resource type="Script" uid="uid://vi7lbsb5kv4b" path="res://Scripts/Systems/sfx.gd" id="6_26m3v"]
+[ext_resource type="AudioStream" uid="uid://cvyb7wtcv4drj" path="res://SFX/pickup.wav" id="7_qjl2h"]
+[ext_resource type="AudioStream" uid="uid://du5v2psa45i8w" path="res://SFX/explosion.wav" id="8_kyf4f"]
+[ext_resource type="AudioStream" uid="uid://b7y1yv0h7inl" path="res://SFX/shot.wav" id="9_qwr8y"]
+[ext_resource type="AudioStream" uid="uid://bwh32mxvgmfl6" path="res://SFX/hold.wav" id="10_qwr8y"]
+[ext_resource type="AudioStream" uid="uid://broyfqvnsns6r" path="res://SFX/place.wav" id="11_whaa7"]
+[ext_resource type="AudioStream" uid="uid://comxxqyxsdp82" path="res://SFX/tick.wav" id="12_whaa7"]
 
 [node name="Gameplay" type="Node2D"]
 script = ExtResource("1_y5r7p")
@@ -22,3 +29,14 @@ script = ExtResource("5_aagcq")
 initial_state = 1
 playeronly_freeze_state_duration = 10.0
 enemiesonly_freeze_state_duration = 15.0
+
+[node name="SFX" type="Node" parent="."]
+script = ExtResource("6_26m3v")
+_sfx = {
+"explosion": ExtResource("8_kyf4f"),
+"hold": ExtResource("10_qwr8y"),
+"pickup": ExtResource("7_qjl2h"),
+"place": ExtResource("11_whaa7"),
+"shot": ExtResource("9_qwr8y"),
+"tick": ExtResource("12_whaa7")
+}

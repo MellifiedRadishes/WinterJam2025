@@ -34,6 +34,7 @@ func use_item(item: InventoryItem) -> void:
 		view.remove_item_box(item)
 		items.erase(item)
 	var item_node = item.place_scene.instantiate()
+	gameplay.sfx().play("hold")
 	player.arms.add_child(item_node)
 	player.placing_item = item_node
 	print("Used item %s" % item.name)

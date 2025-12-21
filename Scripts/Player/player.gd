@@ -8,6 +8,8 @@ class_name Player extends CharacterBody2D
 
 @onready var gameplay: Gameplay = $/root/Gameplay
 
+@onready var gift_bag: GiftBag = null
+
 @export_subgroup("Attributes")
 
 @export var health : float = 100.0
@@ -39,6 +41,8 @@ func _process(_delta: float) -> void:
 		if placing_item.has_method("done_placing"):
 			placing_item.done_placing()
 		placing_item = null
+		gameplay.sfx().play("place")
+		gameplay.gameplay_camera().shake(0.08)
 
 func _input(event: InputEvent) -> void:
 	if event is InputEventJoypadMotion or event is InputEventJoypadButton:

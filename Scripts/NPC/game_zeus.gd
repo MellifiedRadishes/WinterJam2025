@@ -22,6 +22,8 @@ var active_obstacles: Array[NavigationObstacle2D]
 
 var nav_region : NavigationRegion2D
 
+@onready var gameplay: Gameplay = get_node("/root/Gameplay")
+
 enum FreezeState {
 	NONE,
 	PLAYERONLY,
@@ -34,6 +36,8 @@ func _ready() -> void:
 	pass
 
 func _switch_freeze_state(state: FreezeState) -> void:
+	if state != current_state:
+		gameplay.sfx().play("tick")
 	current_state = state
 
 	match state:

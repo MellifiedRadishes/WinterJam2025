@@ -14,6 +14,8 @@ extends Node2D
 
 @onready var sprite = $AnimatedSprite2D
 
+var enemies_present: bool
+
 func _ready() -> void:
 	sprite.rotation = 0
 
@@ -23,12 +25,13 @@ func shoot() -> void:
 		var zombie: Zombie = collided
 		zombie.health -= damage
 	sprite.play("shoot")
+	gameplay.sfx().play("shot")
 	gameplay.gameplay_camera().shake(0.12)
 
 func _process(delta: float) -> void:
 	if gameplay.zeus().current_state == Zeus.FreezeState.ENEMIESONLY:
 		timer -= delta
-	if timer <= 0.0:
+	if timer <= 0.0 and enemies_present:
 		shoot()
 		timer = max_timer
 
@@ -47,5 +50,8 @@ func _physics_process(_delta: float) -> void:
 			closest_enemy_distance = distance
 			closest_enemy = enemy
 	if closest_enemy:
+		enemies_present = true
 		look_at(closest_enemy.global_position)
 		sprite.rotation_degrees = 90
+	else:
+		enemies_present = false

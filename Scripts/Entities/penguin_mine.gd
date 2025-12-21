@@ -15,6 +15,7 @@ func explode() -> void:
 	add_sibling(explosion_node)
 	explosion_node.global_position = global_position
 	gameplay.gameplay_camera().shake(1.0)
+	gameplay.sfx().play("explosion")
 	queue_free()
 
 func _process(delta: float) -> void:
