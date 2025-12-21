@@ -1,0 +1,116 @@
+[gd_scene load_steps=3 format=3 uid="uid://cvrnhyrxu8pwr"]
+
+[ext_resource type="Texture2D" uid="uid://bkmp4dtqiulac" path="res://Art/Promotional/settingsscreen.png" id="1_742id"]
+[ext_resource type="Script" uid="uid://b2xmg5u5u113p" path="res://Scripts/UI/settings.gd" id="1_iva4j"]
+
+[node name="SettingsScreen" type="Control" node_paths=PackedStringArray("music_slider", "sfx_slider")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_iva4j")
+music_slider = NodePath("HSlider")
+sfx_slider = NodePath("HSlider2")
+
+[node name="TextureRect" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_742id")
+expand_mode = 5
+
+[node name="SettingsButton" type="Button" parent="."]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -83.5
+offset_top = -95.0
+offset_right = 83.5
+offset_bottom = -30.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_font_sizes/font_size = 41
+text = "Main Menu"
+
+[node name="HSlider" type="HSlider" parent="."]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -114.0
+offset_top = -172.0
+offset_right = 114.0
+offset_bottom = -105.0
+grow_horizontal = 2
+grow_vertical = 0
+max_value = 1.0
+step = 0.01
+
+[node name="Label" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -109.0
+offset_top = -240.0
+offset_right = 109.0
+offset_bottom = -147.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 32
+text = "Music	"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HSlider2" type="HSlider" parent="."]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -114.0
+offset_top = -319.0
+offset_right = 114.0
+offset_bottom = -252.0
+grow_horizontal = 2
+grow_vertical = 0
+max_value = 1.0
+step = 0.01
+
+[node name="Label2" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -109.0
+offset_top = -343.0
+offset_right = 109.0
+offset_bottom = -250.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 32
+text = "SFX
+"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[connection signal="pressed" from="SettingsButton" to="." method="_exit_settings"]
+[connection signal="value_changed" from="HSlider" to="." method="_set_music_volume"]
+[connection signal="value_changed" from="HSlider2" to="." method="_set_sfx_volume"]
